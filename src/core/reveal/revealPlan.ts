@@ -1,7 +1,7 @@
 // Builds the full reveal timeline from an already-committed winner.
 // Pure: the plan only *presents* the result; it can never change who won.
 
-import type { ClimaxId, CustomRevealConfig, Employee, RevealPresetId } from '../types';
+import type { ChargeStyle, ClimaxId, CustomRevealConfig, Employee, RevealPresetId } from '../types';
 import { fxInt, fxPick, fxShuffle, type FxRng } from './fxRng';
 
 export interface Evidence {
@@ -17,6 +17,8 @@ export interface RevealConfig {
   custom: CustomRevealConfig;
   /** Grand final variant (single mode and rank 1 of a batch). */
   grand: boolean;
+  /** Charge scene look (default countdown). */
+  chargeStyle?: ChargeStyle;
 }
 
 interface StepBase {
@@ -40,10 +42,11 @@ export type ClimaxPlan =
 
 export type RevealStep =
   | (StepBase & { kind: 'prize' })
-  | (StepBase & { kind: 'charge'; short: boolean })
+  | (StepBase & { kind: 'charge'; short: boolean; style: 'countdown' | 'hdd' })
   | (StepBase & {
       kind: 'team';
-      display: 'wheel' | 'reel';
+      /** single: only one team left among candidates → show the name, no spin. */
+      display: 'single' | 'wheel' | 'reel';
       /** Candidate counts per team before the reveal (segment size ∝ count). */
       segments: TeamSegment[];
       /** Where inside the winner's segment the wheel stops (0..1). */
@@ -132,6 +135,9 @@ const DUR = {
   prizeQuick: 3000,
   charge: 4500,
   chargeShort: 2000,
+  chargeHdd: 5200,
+  chargeHddShort: 2400,
+  teamSingle: 3200,
   team: 7200,
   level: 3800,
   job: 4200,
@@ -243,7 +249,13 @@ export function buildRevealPlan(winnerIn: Employee, poolIn: readonly Employee[],
   for (const item of middle) {
     switch (item.kind) {
       case 'charge':
-        steps.push({ kind: 'charge', short: item.short, durationMs: d(item.short ? DUR.chargeShort : DUR.charge), evidence: cloneEv(ev), candidates: cands.length });
+        {
+          const cs = config.chargeStyle ?? 'countdown';
+          const style = cs === 'random' ? (fxRng() < 0.5 ? 'countdown' : 'hdd') : cs;
+          // The HDD extraction needs a little more time than the 3-2-1 even in short form.
+          const ms = style === 'hdd' ? (item.short ? DUR.chargeHddShort : DUR.chargeHdd) : item.short ? DUR.chargeShort : DUR.charge;
+          steps.push({ kind: 'charge', short: item.short, style, durationMs: d(ms), evidence: cloneEv(ev), candidates: cands.length });
+        }
         break;
       case 'team': {
         const counts = new Map<string, number>();
@@ -253,12 +265,12 @@ export function buildRevealPlan(winnerIn: Employee, poolIn: readonly Employee[],
         cands = filterCandidates(cands, winner, ev);
         steps.push({
           kind: 'team',
-          display: segments.length > TEAM_WHEEL_MAX ? 'reel' : 'wheel',
+          display: segments.length <= 1 ? 'single' : segments.length > TEAM_WHEEL_MAX ? 'reel' : 'wheel',
           segments,
           stopFraction: 0.2 + fxRng() * 0.6,
           spins: 4 + fxInt(fxRng, 3),
           reelTeams: segments.map((s) => s.team),
-          durationMs: d(DUR.team),
+          durationMs: d(segments.length <= 1 ? DUR.teamSingle : DUR.team),
           evidence: cloneEv(ev),
           candidates: cands.length,
         });
@@ -369,6 +381,7 @@ export function presetForSlot(
   settings: { singlePreset: RevealPresetId; batchPreset: RevealPresetId; dramaticTopRanks: number },
 ): { preset: RevealPresetId; grand: boolean } {
   if (mode === 'single') return { preset: settings.singlePreset, grand: true };
-  if (rank <= settings.dramaticTopRanks) return { preset: 'epic', grand: rank === 1 };
+  // Top ranks get the dramatic treatment: epic, or the custom preset when that is the batch preset.
+  if (rank <= settings.dramaticTopRanks) return { preset: settings.batchPreset === 'custom' ? 'custom' : 'epic', grand: rank === 1 };
   return { preset: settings.batchPreset, grand: rank === 1 };
 }

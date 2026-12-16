@@ -358,7 +358,7 @@ export function StagePage() {
     const pool = currentDraw.poolGids.map((g) => (g === currentDraw.winner.GID ? currentDraw.winner : rosterMap.get(g))).filter((e): e is Employee => !!e);
     const snap = planRound.settingsSnapshot;
     const { preset, grand } = presetForSlot(planRound.mode, currentDraw.rank, snap);
-    return buildRevealPlan(currentDraw.winner, pool, { preset, custom: snap.customReveal, grand }, mulberry32(seedFromString(currentDraw.id)));
+    return buildRevealPlan(currentDraw.winner, pool, { preset, custom: snap.customReveal, grand, chargeStyle: snap.chargeStyle ?? 'countdown' }, mulberry32(seedFromString(currentDraw.id)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentDraw?.id, planRound?.id]);
 

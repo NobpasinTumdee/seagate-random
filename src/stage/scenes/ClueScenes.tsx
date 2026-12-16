@@ -4,37 +4,29 @@ import type { TeamSegment } from '../../core/reveal/revealPlan';
 import { audio } from '../../audio/AudioEngine';
 import { useT } from '../../i18n';
 import { FitText } from '../../components/FitText';
+import { HDD, HddSvg, polar, zonePath } from './Hdd';
 import { clamp01, easeOutCubic, randomGlyph, useSceneClock, type Cue } from '../useSceneClock';
 import s from '../stage.module.css';
 
-const SEG_COLORS = ['#0f3d22', '#1b5e34', '#123a2a', '#2a7a3e', '#0d2f1e', '#22603a'];
+const ZONE_COLORS = ['#0b3a20', '#14552f', '#0e3326', '#1f6a38', '#0a2a1b', '#1a5a35'];
 
-function polar(cx: number, cy: number, r: number, deg: number) {
-  const a = ((deg - 90) * Math.PI) / 180;
-  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
-}
-
-function arcPath(cx: number, cy: number, r: number, a0: number, a1: number): string {
-  if (a1 - a0 >= 359.999) return `M ${cx} ${cy - r} A ${r} ${r} 0 1 1 ${cx - 0.01} ${cy - r} Z`;
-  const p0 = polar(cx, cy, r, a0);
-  const p1 = polar(cx, cy, r, a1);
-  const large = a1 - a0 > 180 ? 1 : 0;
-  return `M ${cx} ${cy} L ${p0.x} ${p0.y} A ${r} ${r} 0 ${large} 1 ${p1.x} ${p1.y} Z`;
-}
-
-/** Team roulette: segment size ∝ candidates per team; ticks computed from the wheel angle. */
+/**
+ * Team clue. "wheel" = an HDD platter whose data zones are the teams (zone size ∝ candidates);
+ * the read/write head marks the result. "single" = only one team left, so no spin.
+ * Ticks are computed from the platter angle.
+ */
 export function TeamScene({ winner, segments, stopFraction, spins, display, reelTeams, durationMs, onReveal }: {
   winner: Employee;
   segments: TeamSegment[];
   stopFraction: number;
   spins: number;
-  display: 'wheel' | 'reel';
+  display: 'single' | 'wheel' | 'reel';
   reelTeams: string[];
   durationMs: number;
   onReveal: () => void;
 }) {
   const { t } = useT();
-  const spinMs = Math.max(1500, durationMs - 2200);
+  const spinMs = display === 'single' ? 700 : Math.max(1500, durationMs - 2200);
   const total = segments.reduce((a, b) => a + b.count, 0) || 1;
   const arcs = useMemo(() => {
     let a = 0;
@@ -45,8 +37,8 @@ export function TeamScene({ winner, segments, stopFraction, spins, display, reel
       return r;
     });
   }, [segments, total]);
-  const win = arcs.find((x) => x.team === winner.Team) ?? arcs[0]!;
-  const targetTheta = win.a0 + stopFraction * (win.a1 - win.a0);
+  const win = arcs.find((x) => x.team === winner.Team) ?? arcs[0];
+  const targetTheta = win ? win.a0 + stopFraction * (win.a1 - win.a0) : 0;
   const finalR = spins * 360 + (360 - targetTheta);
 
   // Reel mode (> 16 teams)
@@ -61,20 +53,28 @@ export function TeamScene({ winner, segments, stopFraction, spins, display, reel
 
   const lastSeg = useRef(-1);
   const revealed = useRef(false);
-  const cues = useMemo<Cue[]>(() => [{ at: spinMs, fn: () => audio.play('impact') }, { at: spinMs + 150, fn: () => audio.play('sparkle', { gain: 0.6 }) }], [spinMs]);
+  const cues = useMemo<Cue[]>(
+    () =>
+      display === 'single'
+        ? [{ at: 150, fn: () => audio.play('lock') }, { at: spinMs, fn: () => audio.play('sparkle', { gain: 0.7 }) }]
+        : [{ at: 0, fn: () => audio.play('whoosh', { gain: 0.5 }) }, { at: spinMs, fn: () => audio.play('impact') }, { at: spinMs + 150, fn: () => audio.play('sparkle', { gain: 0.6 }) }],
+    [spinMs, display],
+  );
   const ms = useSceneClock(cues, (e) => {
-    const k = easeOutCubic(e / spinMs);
-    let segIdx: number;
-    if (display === 'wheel') {
-      const R = finalR * k;
-      const theta = (((-R % 360) + 360) % 360);
-      segIdx = arcs.findIndex((x) => theta >= x.a0 && theta < x.a1);
-    } else {
-      segIdx = Math.floor(finalIdx * k);
-    }
-    if (segIdx !== lastSeg.current && e < spinMs) {
-      lastSeg.current = segIdx;
-      audio.play('tick', { pitch: 0.9 + Math.random() * 0.2 });
+    if (display !== 'single') {
+      const k = easeOutCubic(e / spinMs);
+      let segIdx: number;
+      if (display === 'wheel') {
+        const R = finalR * k;
+        const theta = ((-R % 360) + 360) % 360;
+        segIdx = arcs.findIndex((x) => theta >= x.a0 && theta < x.a1);
+      } else {
+        segIdx = Math.floor(finalIdx * k);
+      }
+      if (segIdx !== lastSeg.current && e < spinMs) {
+        lastSeg.current = segIdx;
+        audio.play('tick', { pitch: 0.9 + Math.random() * 0.2 });
+      }
     }
     if (e >= spinMs && !revealed.current) {
       revealed.current = true;
@@ -84,38 +84,69 @@ export function TeamScene({ winner, segments, stopFraction, spins, display, reel
   const k = easeOutCubic(ms / spinMs);
   const stopped = ms >= spinMs;
 
+  if (display === 'single') {
+    return (
+      <div className={s.sceneCenter}>
+        <div className={s.kicker}>{t('reveal.teamTitle')}</div>
+        <div className="muted" style={{ fontSize: 'var(--fs-lg)' }}>
+          {t('reveal.teamOnly')}
+        </div>
+        <div className={s.teamOnly}>
+          <FitText>{winner.Team || '–'}</FitText>
+        </div>
+        <div className={s.cheer} style={{ opacity: stopped ? 1 : 0, transform: `scale(${stopped ? 1 : 0.6})` }}>
+          <FitText>{t('reveal.teamCheer', { team: winner.Team || '–' })}</FitText>
+        </div>
+      </div>
+    );
+  }
+
+  // Head seeks across tracks while the platter spins, then settles on the reading point.
+  const seek = stopped ? 0 : Math.sin(ms / 90) * 2.6 * (1 - k) + Math.sin(ms / 23) * 0.6 * (1 - k);
+
   return (
     <div className={s.sceneCenter}>
       <div className={s.kicker}>{t('reveal.teamTitle')}</div>
       {display === 'wheel' ? (
-        <div className={s.wheelWrap}>
-          <div className={s.wheelPointer} />
-          <svg viewBox="0 0 400 400" className={s.wheel} style={{ transform: `rotate(${finalR * k}deg)` }}>
+        <div className={s.hddWrap}>
+          <HddSvg rotation={finalR * k} seek={seek} headLit={stopped} blur={stopped ? 0 : Math.max(0, 1 - k * 1.4)} className={s.hddSvg}>
             {arcs.map((a, i) => {
               const mid = (a.a0 + a.a1) / 2;
-              const lp = polar(200, 200, 125, mid);
+              const lp = polar(HDD.cx, HDD.cy, 120, mid);
               const width = a.a1 - a.a0;
+              const isWin = stopped && a === win;
+              const label = a.team || '–';
               return (
                 <g key={a.team + i}>
-                  <path d={arcPath(200, 200, 190, a.a0, a.a1)} fill={stopped && a === win ? '#39FF88' : SEG_COLORS[i % SEG_COLORS.length]} stroke="#39FF88" strokeOpacity={0.5} strokeWidth={1} />
+                  <path
+                    d={zonePath(58, 182, a.a0, a.a1)}
+                    fill={isWin ? '#39FF88' : ZONE_COLORS[i % ZONE_COLORS.length]}
+                    fillOpacity={isWin ? 0.9 : 0.55}
+                    stroke="#39FF88"
+                    strokeOpacity={0.55}
+                    strokeWidth={1}
+                  />
                   {width > 9 ? (
                     <text
                       x={lp.x}
                       y={lp.y}
-                      fill={stopped && a === win ? '#031' : '#E8FFF0'}
-                      fontSize={width > 30 ? 15 : 11}
+                      fill={isWin ? '#031' : '#E8FFF0'}
+                      fontSize={width > 30 ? 14 : 10}
+                      fontWeight={600}
+                      stroke={isWin ? 'none' : '#04140a'}
+                      strokeWidth={3}
+                      paintOrder="stroke"
                       textAnchor="middle"
                       dominantBaseline="middle"
                       transform={`rotate(${mid - 90} ${lp.x} ${lp.y})`}
                     >
-                      {(a.team || '–').length > 16 ? `${(a.team || '–').slice(0, 15)}…` : a.team || '–'}
+                      {label.length > 16 ? `${label.slice(0, 15)}…` : label}
                     </text>
                   ) : null}
                 </g>
               );
             })}
-            <circle cx={200} cy={200} r={34} fill="#030605" stroke="#39FF88" strokeWidth={3} />
-          </svg>
+          </HddSvg>
         </div>
       ) : (
         <div className={s.reelWindow} style={{ height: itemH * 3 }}>

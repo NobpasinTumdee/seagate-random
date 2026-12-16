@@ -34,6 +34,8 @@ export type EligibilityDecision = 'pending' | 'keep' | 'remove';
 
 export type RevealPresetId = 'quick' | 'standard' | 'epic' | 'custom';
 export type ClueStageId = 'charge' | 'team' | 'level' | 'job' | 'gid';
+/** Look of the charge scene. Visual only — never affects who wins. */
+export type ChargeStyle = 'countdown' | 'hdd' | 'random';
 export type ClimaxId = 'reel' | 'grid' | 'finalists' | 'decode';
 
 export interface CustomRevealConfig {
@@ -54,6 +56,7 @@ export interface EventSettings {
   batchPreset: RevealPresetId;
   dramaticTopRanks: number;
   customReveal: CustomRevealConfig;
+  chargeStyle: ChargeStyle;
   advanceMode: 'auto' | 'manual';
   batchFlow: 'step' | 'continuous';
   continuousDelaySec: number;
@@ -176,6 +179,7 @@ export function defaultSettings(): EventSettings {
     batchPreset: 'quick',
     dramaticTopRanks: 3,
     customReveal: defaultCustomReveal(),
+    chargeStyle: 'hdd',
     advanceMode: 'auto',
     batchFlow: 'step',
     continuousDelaySec: 6,

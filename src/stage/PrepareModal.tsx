@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Prize, PrizePreset, PrizeSlot } from '../core/types';
+import type { Prize, PrizePreset, PrizeSlot, RevealPresetId } from '../core/types';
 import { applyTiers, buildEqualSlots, buildRevealSequence, cleanPrize, MAX_BATCH, resizeSlots, validatePlan, validatePrize } from '../core/round/prizePlan';
 import { goldSalungLabel, sumPrizes } from '../core/format/prizeLabel';
 import { deletePreset, listPresets, savePreset, type NewRoundInput } from '../db/repo';
@@ -15,7 +15,8 @@ const DEFAULT_PRIZE: Prize = { type: 'cash', cashAmount: 1000 };
 export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onReady: (input: NewRoundInput) => void }) {
   const { t, num, lang, prize: label } = useT();
   const toast = useToast();
-  const { db, eligible } = useAppData();
+  const { db, eligible, ctx } = useAppData();
+  const evSettings = ctx.event.settings;
   const [mode, setMode] = useState<'single' | 'batch'>('single');
   const [single, setSingle] = useState<Prize>({ type: 'gold', goldQty: 1, goldUnit: 'salung' });
   const [n, setN] = useState(10);
@@ -24,6 +25,7 @@ export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onRe
   const [slots, setSlots] = useState<PrizeSlot[]>(() => buildEqualSlots(10, DEFAULT_PRIZE));
   const [order, setOrder] = useState<'desc' | 'asc'>('desc');
   const [title, setTitle] = useState('');
+  const [presetOverride, setPresetOverride] = useState<RevealPresetId | null>(null);
   const [tier, setTier] = useState<{ from: number; to: number; prize: Prize }>({ from: 1, to: 1, prize: { type: 'gold', goldQty: 1, goldUnit: 'baht' } });
   const [presets, setPresets] = useState<PrizePreset[]>([]);
   const [presetName, setPresetName] = useState('');
@@ -49,6 +51,8 @@ export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onRe
     setSlots((xs) => resizeSlots(xs, c, DEFAULT_PRIZE));
   };
 
+  const revealPreset: RevealPresetId = presetOverride ?? (mode === 'single' ? evSettings.singlePreset : evSettings.batchPreset);
+
   const ready = () =>
     onReady({
       mode,
@@ -56,6 +60,7 @@ export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onRe
       slots: finalSlots,
       revealSequence: mode === 'single' ? [1] : buildRevealSequence(finalSlots.length, order),
       equalPrize: mode === 'single' ? true : equal,
+      revealPreset,
     });
 
   return (
@@ -79,12 +84,24 @@ export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onRe
       <div className="stack">
         <Segmented
           value={mode}
-          onChange={setMode}
+          onChange={(m) => {
+            setMode(m);
+            setPresetOverride(null);
+          }}
           options={[
             { value: 'single', label: t('prepare.single') },
             { value: 'batch', label: t('prepare.batch') },
           ]}
         />
+        <Field label={t('prepare.revealPreset')}>
+          <select value={revealPreset} onChange={(e) => setPresetOverride(e.target.value as RevealPresetId)} style={{ maxWidth: 320 }}>
+            {(['quick', 'standard', 'epic', 'custom'] as const).map((p) => (
+              <option key={p} value={p}>
+                {t(`settings.preset.${p}`)}
+              </option>
+            ))}
+          </select>
+        </Field>
         {mode === 'single' ? (
           <PrizeEditor value={single} onChange={setSingle} />
         ) : (

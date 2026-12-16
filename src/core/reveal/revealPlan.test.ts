@@ -104,7 +104,7 @@ describe('buildRevealPlan property tests', () => {
           const idx = steps.indexOf(s);
           expect(total).toBe(steps[idx - 1]!.candidates);
           expect(s.segments.some((x) => x.team === winner.Team)).toBe(true);
-          expect(s.display).toBe(s.segments.length > 16 ? 'reel' : 'wheel');
+          expect(s.display).toBe(s.segments.length <= 1 ? 'single' : s.segments.length > 16 ? 'reel' : 'wheel');
         }
       }
     }
@@ -176,5 +176,75 @@ describe('helpers', () => {
     expect(presetForSlot('batch', 1, s)).toEqual({ preset: 'epic', grand: true });
     expect(presetForSlot('batch', 3, s)).toEqual({ preset: 'epic', grand: false });
     expect(presetForSlot('batch', 4, s)).toEqual({ preset: 'quick', grand: false });
+  });
+});
+
+describe('custom preset and scene options', () => {
+  const mk = (n: number, teams: number): Employee[] =>
+    Array.from({ length: n }, (_, i) => ({ GID: String(100000 + i * 7), Team: `T${i % teams}`, Level: `P${i % 4}`, Job_Name: `J${i % 3}`, Employee: `N${i}` }));
+  const middleKinds = (plan: ReturnType<typeof buildRevealPlan>) => plan.steps.map((s) => s.kind).filter((k) => k !== 'prize' && k !== 'climax' && k !== 'final');
+
+  it('plays clue scenes in exactly the configured order when auto-shuffle is off', () => {
+    const pool = mk(400, 8);
+    const custom = {
+      ...defaultCustomReveal(),
+      autoShuffle: false,
+      stages: [
+        { id: 'level' as const, enabled: true },
+        { id: 'job' as const, enabled: true },
+        { id: 'charge' as const, enabled: true },
+        { id: 'team' as const, enabled: true },
+        { id: 'gid' as const, enabled: false },
+      ],
+    };
+    for (let seed = 1; seed <= 20; seed++) {
+      const plan = buildRevealPlan(pool[seed]!, pool, { preset: 'custom', custom, grand: false }, mulberry32(seed));
+      expect(middleKinds(plan)).toEqual(['level', 'job', 'charge', 'team']);
+    }
+  });
+
+  it('skips disabled stages', () => {
+    const pool = mk(200, 5);
+    const custom = { ...defaultCustomReveal(), stages: defaultCustomReveal().stages.map((s) => ({ ...s, enabled: s.id === 'team' })) };
+    const plan = buildRevealPlan(pool[3]!, pool, { preset: 'custom', custom, grand: false }, mulberry32(4));
+    expect(middleKinds(plan)).toEqual(['team']);
+  });
+
+  it('shows a single team without spinning when only one team is left', () => {
+    const pool = mk(60, 1);
+    const plan = buildRevealPlan(pool[0]!, pool, { preset: 'standard', custom: defaultCustomReveal(), grand: false }, mulberry32(9));
+    const team = plan.steps.find((s) => s.kind === 'team');
+    expect(team && team.kind === 'team' && team.display).toBe('single');
+    const multi = buildRevealPlan(mk(60, 4)[0]!, mk(60, 4), { preset: 'standard', custom: defaultCustomReveal(), grand: false }, mulberry32(9));
+    const t2 = multi.steps.find((s) => s.kind === 'team');
+    expect(t2 && t2.kind === 'team' && t2.display).toBe('wheel');
+  });
+
+  it('applies the charge style, and never changes the winner or clues', () => {
+    const pool = mk(300, 6);
+    const base = { preset: 'epic' as const, custom: defaultCustomReveal(), grand: false };
+    const hdd = buildRevealPlan(pool[5]!, pool, { ...base, chargeStyle: 'hdd' }, mulberry32(3));
+    const cd = buildRevealPlan(pool[5]!, pool, { ...base, chargeStyle: 'countdown' }, mulberry32(3));
+    const ch = hdd.steps.find((s) => s.kind === 'charge');
+    expect(ch && ch.kind === 'charge' && ch.style).toBe('hdd');
+    const ch2 = cd.steps.find((s) => s.kind === 'charge');
+    expect(ch2 && ch2.kind === 'charge' && ch2.style).toBe('countdown');
+    expect(hdd.winner.GID).toBe(cd.winner.GID);
+    expect(hdd.steps.map((s) => s.kind)).toEqual(cd.steps.map((s) => s.kind));
+    const styles = new Set(
+      Array.from({ length: 30 }, (_, i) => {
+        const p = buildRevealPlan(pool[5]!, pool, { ...base, chargeStyle: 'random' }, mulberry32(i));
+        const c = p.steps.find((s) => s.kind === 'charge');
+        return c && c.kind === 'charge' ? c.style : null;
+      }),
+    );
+    expect(styles).toEqual(new Set(['hdd', 'countdown']));
+  });
+
+  it('uses the custom preset for dramatic batch ranks when custom is the batch preset', () => {
+    const s = { singlePreset: 'custom' as const, batchPreset: 'custom' as const, dramaticTopRanks: 3 };
+    expect(presetForSlot('single', 1, s)).toEqual({ preset: 'custom', grand: true });
+    expect(presetForSlot('batch', 1, s)).toEqual({ preset: 'custom', grand: true });
+    expect(presetForSlot('batch', 5, s)).toEqual({ preset: 'custom', grand: false });
   });
 });

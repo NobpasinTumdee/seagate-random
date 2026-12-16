@@ -36,3 +36,13 @@ Choices made where the spec was unclear. When unsure, I picked the option that i
 21. **`?debug=1` is accepted before or after the hash** (`/?debug=1#/dev/simulate` or `#/dev/simulate?debug=1`) and remembered for the session.
 22. **Sounds are synthesized with Web Audio** (no external files needed). Optional file overrides come from `public/sounds/manifest.json`.
 23. **Phase 8 (presenter mode, PWA) was not implemented.** It is optional, and the core flow was prioritized and verified first.
+
+## Changes after the first QA pass
+
+24. **Choosing the reveal preset.** The custom preset is used only by a mode whose preset is set to "กำหนดเอง" (custom). The custom-preset section in Settings now has "ใช้ preset นี้กับ" (use for single / batch) checkboxes, and the Prepare dialog has "ฉากลุ้นรอบนี้" (this round's reveal), which overrides the preset for that round only. It is stored in `round.settingsSnapshot`, so a resumed reveal uses the same preset.
+25. **Auto-shuffle disables manual order.** While "สลับลำดับคำใบ้อัตโนมัติ" is on, the arrow buttons are disabled and a hint is shown, because a shuffle overrides any order you set.
+26. **Dramatic batch ranks use custom too.** When the batch preset is custom, the top (dramatic) ranks use the custom preset instead of epic.
+27. **One team left → no spin.** When only one team remains among the candidates, the team step shows the name directly (`display: 'single'`, 3.2 s).
+28. **Charge-scene style** (`settings.chargeStyle`: hdd / countdown / random, default hdd). It is visual only; when set to random, the style is chosen by the fx RNG seeded from the draw id. Older round snapshots without this field fall back to countdown.
+29. **Audio unlock never blocks the start.** `ctx.resume()` is capped at 400 ms, then retried on the next real key or pointer gesture.
+

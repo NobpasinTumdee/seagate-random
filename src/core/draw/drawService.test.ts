@@ -228,3 +228,17 @@ describe('drawService', () => {
     expect(sortById(after.meta as never, 'key')).toEqual(sortById(before.meta as never, 'key'));
   });
 });
+
+describe('per-round reveal preset', () => {
+  it('stores the chosen preset in the round snapshot without touching event settings', async () => {
+    const r1 = await createRound(db, ev.id, { ...batch(2), revealPreset: 'custom' });
+    expect(r1.settingsSnapshot.batchPreset).toBe('custom');
+    expect(r1.settingsSnapshot.singlePreset).toBe(ev.settings.singlePreset);
+    await cancelRound(db, r1.id, 'test');
+    const r2 = await createRound(db, ev.id, { mode: 'single', slots: [{ rank: 1, prize: cash1000 }], revealSequence: [1], equalPrize: true, revealPreset: 'quick' });
+    expect(r2.settingsSnapshot.singlePreset).toBe('quick');
+    const stored = await db.get('events', ev.id);
+    expect(stored?.settings.singlePreset).toBe(ev.settings.singlePreset);
+    expect(stored?.settings.batchPreset).toBe(ev.settings.batchPreset);
+  });
+});

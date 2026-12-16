@@ -5,7 +5,7 @@ import { useToast } from '../components/Toast';
 import { Button, Field } from '../components/Button';
 import { FileDrop } from '../components/FileDrop';
 import { ConfirmModal } from '../components/Dialogs';
-import type { ClimaxId, EventSettings, RevealPresetId } from '../core/types';
+import type { ChargeStyle, ClimaxId, EventSettings, RevealPresetId } from '../core/types';
 import { restoreAll, updateEventSettings } from '../db/repo';
 import { parseBackupText, type BackupFile } from '../core/export/backup';
 import { downloadBackup } from '../lib/exporters';
@@ -103,6 +103,15 @@ export function SettingsPage() {
               </select>
             </Field>
           </div>
+          <Field label={t('settings.chargeStyle')}>
+            <select value={st.chargeStyle} disabled={viewer} onChange={(e) => patch({ chargeStyle: e.target.value as ChargeStyle })}>
+              {(['hdd', 'countdown', 'random'] as const).map((c) => (
+                <option key={c} value={c}>
+                  {t(`settings.chargeStyle.${c}`)}
+                </option>
+              ))}
+            </select>
+          </Field>
           <div className="row">
             <Field label={t('settings.continuousDelaySec')}>
               <input type="number" min={1} max={120} style={{ width: 90 }} value={st.continuousDelaySec} disabled={viewer} onChange={(e) => patch({ continuousDelaySec: Math.max(1, Number(e.target.value) || 6) })} />
@@ -115,7 +124,21 @@ export function SettingsPage() {
 
         <section className="panel stack">
           <h2 className={s.h2}>{t('settings.custom')}</h2>
+          <div className="row" style={{ gap: 14 }}>
+            <span>{t('settings.custom.useFor')}:</span>
+            <label className="row" style={{ gap: 6 }}>
+              <input type="checkbox" checked={st.singlePreset === 'custom'} disabled={viewer} onChange={(e) => patch({ singlePreset: e.target.checked ? 'custom' : 'epic' })} />
+              {t('prepare.single')}
+            </label>
+            <label className="row" style={{ gap: 6 }}>
+              <input type="checkbox" checked={st.batchPreset === 'custom'} disabled={viewer} onChange={(e) => patch({ batchPreset: e.target.checked ? 'custom' : 'quick' })} />
+              {t('prepare.batch')}
+            </label>
+          </div>
+          {st.singlePreset !== 'custom' && st.batchPreset !== 'custom' ? <div className="warn">{t('settings.custom.notUsed')}</div> : null}
+          {st.batchPreset === 'custom' && st.dramaticTopRanks > 0 ? <div className="muted">{t('settings.custom.topRanksNote')}</div> : null}
           <div className="muted">{t('settings.custom.stages')}</div>
+          {cr.autoShuffle ? <div className="warn">{t('settings.custom.shuffleHint')}</div> : null}
           <div className="stack" style={{ gap: 4 }}>
             {cr.stages.map((stg, i) => (
               <div key={stg.id} className="row" style={{ gap: 8 }}>
@@ -126,10 +149,10 @@ export function SettingsPage() {
                   onChange={(e) => patchCustom({ stages: cr.stages.map((x) => (x.id === stg.id ? { ...x, enabled: e.target.checked } : x)) })}
                 />
                 <span style={{ minWidth: 160 }}>{t(`settings.stage.${stg.id}`)}</span>
-                <Button size="small" variant="ghost" disabled={viewer || i === 0} onClick={() => moveStage(i, -1)}>
+                <Button size="small" variant="ghost" disabled={viewer || cr.autoShuffle || i === 0} onClick={() => moveStage(i, -1)}>
                   ▲
                 </Button>
-                <Button size="small" variant="ghost" disabled={viewer || i === cr.stages.length - 1} onClick={() => moveStage(i, 1)}>
+                <Button size="small" variant="ghost" disabled={viewer || cr.autoShuffle || i === cr.stages.length - 1} onClick={() => moveStage(i, 1)}>
                   ▼
                 </Button>
               </div>

@@ -80,7 +80,18 @@ class AudioEngine {
         for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
         void this.loadManifest();
       }
-      await this.ctx.resume();
+      // resume() stays pending forever without a real user gesture; never let it block the show.
+      const ctx = this.ctx;
+      await Promise.race([ctx.resume(), new Promise((r) => setTimeout(r, 400))]);
+      if (ctx.state !== 'running') {
+        const retry = () => {
+          void ctx.resume().then(() => this.emit());
+          window.removeEventListener('pointerdown', retry, true);
+          window.removeEventListener('keydown', retry, true);
+        };
+        window.addEventListener('pointerdown', retry, true);
+        window.addEventListener('keydown', retry, true);
+      }
     } catch {
       // audio unavailable — the show goes on silently
     }

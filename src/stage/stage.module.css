@@ -625,31 +625,7 @@
   color: var(--green-neon);
 }
 
-/* ===== Team wheel ===== */
-.wheelWrap {
-  position: relative;
-  width: min(56vh, 40vw);
-  height: min(56vh, 40vw);
-}
-.wheel {
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 0 22px rgba(57, 255, 136, 0.35));
-  will-change: transform;
-}
-.wheelPointer {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  width: 0;
-  height: 0;
-  border-left: 18px solid transparent;
-  border-right: 18px solid transparent;
-  border-top: 34px solid var(--gold);
-  filter: drop-shadow(0 0 10px var(--gold));
-}
+/* ===== Team ===== */
 .cheer {
   width: 100%;
   font-size: clamp(28px, 3.4vw, 72px);
@@ -1440,4 +1416,132 @@
 }
 .winnerMeta > span > :last-child {
   width: 100%;
+}
+
+/* ===== HDD platter (team clue) ===== */
+.hddWrap {
+  position: relative;
+  width: min(66vh * 1.14, 44vw);
+  aspect-ratio: 480 / 420;
+}
+.hddSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 22px rgba(57, 255, 136, 0.28));
+}
+.teamOnly {
+  width: 100%;
+  padding: 3vh 3vw;
+  border-radius: 20px;
+  border: 2px solid var(--green-neon);
+  background: rgba(10, 30, 18, 0.85);
+  box-shadow: var(--glow-green);
+  font-size: clamp(40px, 5vw, 110px);
+  font-weight: 800;
+  color: #fff;
+  text-shadow: var(--glow-green);
+  animation: cardIn 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+/* ===== HDD data extraction (charge) ===== */
+.hddCharge {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) 70px minmax(0, 1fr);
+  align-items: center;
+  gap: 1.2vw;
+  width: 100%;
+}
+.hddDrive {
+  width: 100%;
+  aspect-ratio: 480 / 420;
+  max-height: 52vh;
+  transition: filter 0.3s;
+}
+.hddDriveFound {
+  filter: drop-shadow(0 0 30px rgba(57, 255, 136, 0.8));
+}
+.hddLink {
+  position: relative;
+  height: 26px;
+  overflow: hidden;
+  border-top: 1px dashed var(--line-strong);
+  border-bottom: 1px dashed var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--green-neon);
+  opacity: 0.25;
+  transition: opacity 0.3s;
+}
+.hddLink span {
+  position: absolute;
+  white-space: nowrap;
+  animation: bitsFlow 0.6s linear infinite;
+}
+.hddLinkOn {
+  opacity: 1;
+  text-shadow: var(--glow-green);
+}
+@keyframes bitsFlow {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+.hddTerm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2vh;
+  padding: 2vh 1.4vw;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: rgba(0, 8, 4, 0.82);
+  font-family: var(--font-mono);
+  text-align: left;
+  min-width: 0;
+}
+.hddTermHead,
+.hddStats {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: clamp(13px, 1vw, 20px);
+  color: var(--muted);
+}
+.hddPhase {
+  color: var(--warn);
+  animation: blink 0.7s infinite;
+}
+.hddOk {
+  color: var(--green-neon);
+  text-shadow: var(--glow-green);
+}
+.hddLines {
+  min-height: calc(7 * 1.5em);
+  font-size: clamp(13px, 1.05vw, 21px);
+  line-height: 1.5;
+  color: #b9ffd3;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.hddLineNew {
+  color: #fff;
+  text-shadow: var(--glow-green);
+}
+.hddAddr {
+  color: var(--gold);
+}
+.hddTerm .chargeBar {
+  width: 100%;
+  height: 14px;
+}
+.hddResult {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.8vw, 38px);
+  color: var(--green-neon);
+  text-shadow: var(--glow-green);
+  text-align: center;
 }

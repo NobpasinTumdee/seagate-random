@@ -8,6 +8,7 @@ import type {
   PrizePreset,
   PrizeSlot,
   RepeatPolicy,
+  RevealPresetId,
   RosterImportSummary,
   RosterRecord,
   Round,
@@ -225,6 +226,8 @@ export interface NewRoundInput {
   slots: PrizeSlot[];
   revealSequence: number[];
   equalPrize: boolean;
+  /** Reveal preset chosen in the Prepare dialog; overrides the mode's default for this round only. */
+  revealPreset?: RevealPresetId;
 }
 
 /**
@@ -261,7 +264,9 @@ export async function createRound(db: DB, eventId: string, input: NewRoundInput)
     slots: input.slots,
     revealSequence: input.revealSequence,
     equalPrize: input.equalPrize,
-    settingsSnapshot: settings,
+    settingsSnapshot: input.revealPreset
+      ? { ...settings, ...(input.mode === 'single' ? { singlePreset: input.revealPreset } : { batchPreset: input.revealPreset }) }
+      : settings,
     status: 'in_progress',
     createdAt: nowIso(),
   };

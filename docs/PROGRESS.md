@@ -40,6 +40,14 @@ Every phase passes `npm run typecheck && npm run lint && npm test && npm run bui
 - [x] README (run, Netlify, origin caveat, JSON prep), netlify.toml
 - [x] QA checklist below
 
+## Round 2 of changes (user feedback) ✅
+- [x] Custom preset usable: "use for" options in Settings, per-round preset in Prepare, top batch ranks follow custom
+- [x] Custom order verified in the browser: Level → Team → Charge played in exactly that order
+- [x] Team scene: HDD platter with data zones; the read/write head marks the result; a single team shows its name without spinning
+- [x] Charge scene: choose 3-2-1 countdown, HDD data extraction (spin-up → seek/read hex dump → verify → found), or random
+- [x] Fixed: splash could hang when audio could not resume; hex lines were invisible (opacity animation)
+- [x] Tests added: custom order, disabled stages, single team, charge style, per-round preset snapshot
+
 ## Phase 8 — Optional ⏸
 - [ ] Presenter mode (`#/control` + `#/display`)
 - [ ] PWA

@@ -111,7 +111,7 @@ export const RevealPlayer = forwardRef<RevealController, Props>(function RevealP
       scene = <PrizeScene prize={prize} durationMs={step.durationMs} />;
       break;
     case 'charge':
-      scene = <ChargeScene durationMs={step.durationMs} short={step.short} quality={quality} />;
+      scene = <ChargeScene durationMs={step.durationMs} short={step.short} quality={quality} style={step.style} />;
       break;
     case 'team':
       scene = <TeamScene winner={winner} segments={step.segments} stopFraction={step.stopFraction} spins={step.spins} display={step.display} reelTeams={step.reelTeams} durationMs={step.durationMs} onReveal={reveal} />;
