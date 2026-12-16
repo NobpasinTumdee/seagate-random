@@ -1,0 +1,38 @@
+# Decisions
+
+Choices made where the spec was unclear. When unsure, I picked the option that is **safest for result correctness**.
+
+## Data & persistence
+
+1. **One DB, events as separate records.** "Start a new event" creates a new `LuckyEvent`; old events stay in History (selectable) and are never deleted unless the user clears that event explicitly.
+2. **Rehearsal = child event** (`parentEventId`). It reads the parent's roster and exclusions (so you rehearse with the real list), but its draws and rounds live under its own `eventId`. Real eligibility and History therefore never see rehearsal draws. Settings are edited on the real event and synced to its rehearsal children.
+3. **A round is created when the host presses "พร้อม"** in the Prepare dialog. A single draw is a round with 1 slot. `createRound` checks atomically that no other round is in progress and that slots ≤ eligible.
+4. **Two-phase draw in `drawService`.** First a read-only snapshot, the RNG pick and the SHA-256 hash (crypto.subtle can't run inside an IDB transaction). Then a single read-write transaction re-reads everything and checks that the pool is *identical* (same GIDs, same rank free). If anything changed it aborts with `stale` and writes nothing. An in-memory per-DB mutex makes concurrent calls return `busy`.
+5. **Commit-before-reveal.** The draw is written with status `revealing` and `await tx.done` must succeed before the stage receives the id. On DB error the stage shows an error and no animation.
+6. **`confirmDraw` is idempotent** and is retried up to 4 times when the final scene appears. A `revealing` record is never redrawn. On load it shows the Resume screen (play the reveal again with the same seeded plan, or show the result now).
+7. **Cancel round voids every draw of that round** (including forfeited ones), with the reason recorded. Records are never deleted individually.
+8. **Export/print totals count `confirmed` draws only.** Forfeited and void draws can be included in exports via the toggles, but are never added to totals.
+9. **Backup format** `{ schemaVersion: 1, exportedAt, stores: {...} }`. Restore validates every store before replacing anything, all in one transaction.
+
+## Eligibility
+
+10. **The repeat policy applies at draw time.** Each draw stores `eligibilityDecision` (`remove` / `keep` / `pending`) based on the current event policy. Changing the policy later asks whether to re-apply it to previous winners.
+11. **`pending` (ask mode) is blocked from the pool** (the conservative choice) until answered. A pending decision blocks the next draw, except within the batch round currently in progress (the batch summary asks for all of them at the end).
+12. **Within one round a person can never win twice**, whatever the policy.
+13. **Forfeited winners are excluded from the pool.** The forfeit sets the decision to `remove`. A redraw reuses the same round and rank; `replacesDrawId` links back to the forfeited record. If the round was completed it is reopened.
+14. **On resume, the pool used for the animation** is mapped from the stored `poolGids` through the current roster (missing GIDs are skipped). The winner always comes from the draw record itself.
+
+## Reveal
+
+15. **The reveal plan is a pure function seeded from the draw id** (mulberry32, visual only). A resumed reveal replays exactly the same scenes. `Math.random` is allowed for purely visual noise outside `src/core/draw/` (enforced by ESLint).
+16. **Adaptive GID reveal** stops revealing digits once candidates would drop below `min(3, pool)`, and always keeps at least one digit for the final.
+17. **Climax fallback chain** grid → finalists → reel → decode, depending on how many candidates remain.
+18. **Presets come from `round.settingsSnapshot`.** Flow and effect quality come from the current settings (they can be changed live without affecting fairness).
+19. **In single ask mode, the corner question appears after the final animation finishes**, so the big reveal moment is never covered.
+
+## UI / environment
+
+20. **The stage lock uses Web Locks**, with a BroadcastChannel fallback. A view-only tab never resumes reveals or answers decisions (it never writes). When the owner tab closes, the viewer is promoted and then picks up an unfinished reveal.
+21. **`?debug=1` is accepted before or after the hash** (`/?debug=1#/dev/simulate` or `#/dev/simulate?debug=1`) and remembered for the session.
+22. **Sounds are synthesized with Web Audio** (no external files needed). Optional file overrides come from `public/sounds/manifest.json`.
+23. **Phase 8 (presenter mode, PWA) was not implemented.** It is optional, and the core flow was prioritized and verified first.

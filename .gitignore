@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+*.log
+.DS_Store
+.vite
+
+# Never commit real employee data — import it through the UI only.
+data/
+*.real.json
+employees*.json
+!public/sample/employees*.json

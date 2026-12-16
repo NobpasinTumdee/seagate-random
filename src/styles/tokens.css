@@ -1,0 +1,41 @@
+:root {
+  /* Brand tokens — adjust hex values to match the official brand guideline. */
+  --bg: #030605;
+  --bg-elev: #0a120d;
+  --bg-glass: rgba(10, 24, 16, 0.55);
+  --green: #6ebe49;
+  --green-neon: #39ff88;
+  --green-dim: #1f4d2b;
+  --gold: #ffc940;
+  --gold-deep: #b8860b;
+  --text: #e8fff0;
+  --muted: #7fa08a;
+  --danger: #ff4d6a;
+  --warn: #ffa63d;
+
+  --line: rgba(110, 190, 73, 0.28);
+  --line-strong: rgba(57, 255, 136, 0.6);
+  --glow-green: 0 0 8px rgba(57, 255, 136, 0.55), 0 0 24px rgba(57, 255, 136, 0.25);
+  --glow-gold: 0 0 10px rgba(255, 201, 64, 0.65), 0 0 30px rgba(255, 201, 64, 0.3);
+
+  /* Orbitron has no Thai glyphs — always fall back to Kanit. */
+  --font-display: 'Orbitron', 'Kanit', system-ui, sans-serif;
+  --font-ui: 'Kanit', system-ui, sans-serif;
+  --font-mono: 'Share Tech Mono', 'Kanit', ui-monospace, monospace;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --fs-xs: clamp(11px, 0.65vw, 13px);
+  --fs-sm: clamp(12px, 0.75vw, 15px);
+  --fs-md: clamp(14px, 0.9vw, 17px);
+  --fs-lg: clamp(18px, 1.3vw, 24px);
+  --fs-xl: clamp(24px, 2vw, 38px);
+  --fs-hero: clamp(40px, 5vw, 96px);
+}

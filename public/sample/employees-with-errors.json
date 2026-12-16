@@ -1,0 +1,57 @@
+[
+  {
+    "Team": "Finance",
+    "GID": "123456",
+    "Employee": "สมชาย ใจดี",
+    "Job_Name": "Analyst",
+    "Level": "P2"
+  },
+  {
+    "team": "Finance",
+    "gid": "123456",
+    "employee": "สมชาย ใจดี",
+    "Job Name": "Analyst",
+    "level": "P2"
+  },
+  {
+    "Team": "IT",
+    "GID": "123456",
+    "Employee": "คนละคน แต่ GID ซ้ำ",
+    "Job_Name": "Engineer",
+    "Level": "P3"
+  },
+  {
+    "Team": "HR",
+    "GID": 12345,
+    "Employee": "GID เป็นตัวเลข",
+    "Job_Name": "Specialist",
+    "Level": "P1"
+  },
+  {
+    "Team": "HR",
+    "GID": "",
+    "Employee": "ไม่มี GID",
+    "Job_Name": "Specialist",
+    "Level": "P1"
+  },
+  {
+    "Team": "HR",
+    "GID": "777001",
+    "Job_Name": "ไม่มีชื่อ",
+    "Level": "P1"
+  },
+  {
+    "GID": "777002",
+    "Employee": "ไม่มีทีมและ Level",
+    "Job_Name": "Technician"
+  },
+  "not an object",
+  {
+    "Team": "  Wafer   Fab ",
+    "GID": " 012345 ",
+    "Employee": "  ช่องว่าง   เยอะ  ",
+    "Job_Name": "Engineer I",
+    "Level": "P1",
+    "Extra": "ignored"
+  }
+]

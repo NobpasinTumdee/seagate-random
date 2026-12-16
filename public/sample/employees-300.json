@@ -1,0 +1,2102 @@
+[
+  {
+    "Team": "Recording Head Ops",
+    "GID": "048506",
+    "Employee": "วิชัย Garcia",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P6"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "966410",
+    "Employee": "ปิยะ มั่นคง",
+    "Job_Name": "Engineer II",
+    "Level": "P1"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "749756",
+    "Employee": "Alex Garcia",
+    "Job_Name": "Supervisor",
+    "Level": "M1"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "822967",
+    "Employee": "Kenji รักงาน",
+    "Job_Name": "Senior Engineer",
+    "Level": "M3"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "874642",
+    "Employee": "David Wong",
+    "Job_Name": "Technician",
+    "Level": "M3"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "839623",
+    "Employee": "Maria Garcia",
+    "Job_Name": "Manager",
+    "Level": "P3"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "334719",
+    "Employee": "ชัยวัฒน์ Lee",
+    "Job_Name": "Engineer II",
+    "Level": "P4"
+  },
+  {
+    "Team": "Finance",
+    "GID": "540399",
+    "Employee": "ศาสตราจารย์ ดร. พระเจ้าวรวงศ์เธอ กิตติศักดิ์ วิเศษสุวรรณภูมิ ณ อยุธยา",
+    "Job_Name": "Manager",
+    "Level": "P6"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "859698",
+    "Employee": "กมล รักงาน",
+    "Job_Name": "Specialist",
+    "Level": "P3"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "017734",
+    "Employee": "นภา ทองคำ",
+    "Job_Name": "Coordinator",
+    "Level": "P4"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "872681",
+    "Employee": "David Wong",
+    "Job_Name": "Specialist",
+    "Level": "M3"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "784673",
+    "Employee": "Nok Chen",
+    "Job_Name": "Engineer II",
+    "Level": "P3"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "767898",
+    "Employee": "สมชาย Tanaka",
+    "Job_Name": "Engineer I",
+    "Level": "P5"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "366910",
+    "Employee": "Kenji ศรีสุข",
+    "Job_Name": "Analyst",
+    "Level": "P3"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "670554",
+    "Employee": "John ทองคำ",
+    "Job_Name": "Staff Engineer",
+    "Level": "P1"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "966607",
+    "Employee": "David บุญมา",
+    "Job_Name": "Manager",
+    "Level": "P4"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "925230",
+    "Employee": "กมล บุญมา",
+    "Job_Name": "Specialist",
+    "Level": "P2"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "282897",
+    "Employee": "สมหญิง ใจดี",
+    "Job_Name": "Specialist",
+    "Level": "P5"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "092080",
+    "Employee": "ณัฐ Garcia",
+    "Job_Name": "Specialist",
+    "Level": "M2"
+  },
+  {
+    "Team": "Finance",
+    "GID": "900520",
+    "Employee": "ชัยวัฒน์ เจริญผล",
+    "Job_Name": "Staff Engineer",
+    "Level": "P5"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "938100",
+    "Employee": "John Garcia",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "M2"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "657049",
+    "Employee": "วิชัย Kumar",
+    "Job_Name": "Senior Technician",
+    "Level": "P1"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "168455",
+    "Employee": "Sara วงศ์ใหญ่",
+    "Job_Name": "Technician",
+    "Level": "M1"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "420239",
+    "Employee": "ชัยวัฒน์ Chen",
+    "Job_Name": "Senior Technician",
+    "Level": "P6"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "300330",
+    "Employee": "อนันต์ สุขสันต์",
+    "Job_Name": "Engineer I",
+    "Level": "P5"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "849757",
+    "Employee": "สุดา Chen",
+    "Job_Name": "Supervisor",
+    "Level": "M3"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "167304",
+    "Employee": "สุดา Chen",
+    "Job_Name": "Specialist",
+    "Level": "M3"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "014373",
+    "Employee": "Nok Smith",
+    "Job_Name": "Technician",
+    "Level": "M1"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "297070",
+    "Employee": "John เจริญผล",
+    "Job_Name": "Engineer II",
+    "Level": "M1"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "278095",
+    "Employee": "สมชาย Lee",
+    "Job_Name": "Senior Technician",
+    "Level": "P6"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "229301",
+    "Employee": "ปิยะ มั่นคง",
+    "Job_Name": "Coordinator",
+    "Level": "P6"
+  },
+  {
+    "Team": "Finance",
+    "GID": "125977",
+    "Employee": "Sara สุขสันต์",
+    "Job_Name": "Specialist",
+    "Level": "P3"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "850393",
+    "Employee": "พิมพ์ แสงทอง",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "M2"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "220087",
+    "Employee": "พิมพ์ Lee",
+    "Job_Name": "Engineer II",
+    "Level": "M2"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "885663",
+    "Employee": "สุดา Chen",
+    "Job_Name": "Technician",
+    "Level": "P4"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "596741",
+    "Employee": "Alex Garcia",
+    "Job_Name": "Coordinator",
+    "Level": "P3"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "027126",
+    "Employee": "กมล Tanaka",
+    "Job_Name": "Technician",
+    "Level": "P4"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "536860",
+    "Employee": "Mei Kumar",
+    "Job_Name": "Coordinator",
+    "Level": "P5"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "263918",
+    "Employee": "John Smith",
+    "Job_Name": "Coordinator",
+    "Level": "P1"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "573380",
+    "Employee": "ภัทร Chen",
+    "Job_Name": "Staff Engineer",
+    "Level": "P6"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "201308",
+    "Employee": "Sara มั่นคง",
+    "Job_Name": "Senior Technician",
+    "Level": "P4"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "202438",
+    "Employee": "John Garcia",
+    "Job_Name": "Staff Engineer",
+    "Level": "M3"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "696661",
+    "Employee": "Maximilian Alexander Bartholomew Montgomery-Fitzwilliam III",
+    "Job_Name": "Senior Technician",
+    "Level": "P1"
+  },
+  {
+    "Team": "Finance",
+    "GID": "134596",
+    "Employee": "สมหญิง ใจดี",
+    "Job_Name": "Engineer II",
+    "Level": "M2"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "838646",
+    "Employee": "นภา Kumar",
+    "Job_Name": "Specialist",
+    "Level": "P6"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "099368",
+    "Employee": "ธนา Smith",
+    "Job_Name": "Analyst",
+    "Level": "M3"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "230557",
+    "Employee": "วิชัย แสงทอง",
+    "Job_Name": "Supervisor",
+    "Level": "P5"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "616719",
+    "Employee": "วิชัย ใจดี",
+    "Job_Name": "Coordinator",
+    "Level": "M2"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "828489",
+    "Employee": "John Chen",
+    "Job_Name": "Technician",
+    "Level": "P3"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "291423",
+    "Employee": "กมล Nguyen",
+    "Job_Name": "Manager",
+    "Level": "M1"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "241751",
+    "Employee": "Sara ศรีสุข",
+    "Job_Name": "Technician",
+    "Level": "P1"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "699310",
+    "Employee": "Arjun ใจดี",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "M2"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "182509",
+    "Employee": "ณัฐ Lee",
+    "Job_Name": "Senior Engineer",
+    "Level": "P4"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "644974",
+    "Employee": "กมล Wong",
+    "Job_Name": "Engineer II",
+    "Level": "P2"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "060592",
+    "Employee": "วิชัย Nguyen",
+    "Job_Name": "Senior Technician",
+    "Level": "M1"
+  },
+  {
+    "Team": "Finance",
+    "GID": "981667",
+    "Employee": "สมหญิง Nguyen",
+    "Job_Name": "Senior Engineer",
+    "Level": "M2"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "949182",
+    "Employee": "สมชาย สุขสันต์",
+    "Job_Name": "Manager",
+    "Level": "P6"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "277003",
+    "Employee": "Linh บุญมา",
+    "Job_Name": "Supervisor",
+    "Level": "P2"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "787565",
+    "Employee": "กมล รักงาน",
+    "Job_Name": "Senior Technician",
+    "Level": "P2"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "945502",
+    "Employee": "ปิยะ สุขสันต์",
+    "Job_Name": "Staff Engineer",
+    "Level": "M1"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "912196",
+    "Employee": "ณัฐ สุขสันต์",
+    "Job_Name": "Staff Engineer",
+    "Level": "P1"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "150163",
+    "Employee": "นภา Nguyen",
+    "Job_Name": "Engineer I",
+    "Level": "M1"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "893659",
+    "Employee": "Nok Garcia",
+    "Job_Name": "Analyst",
+    "Level": "P2"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "040178",
+    "Employee": "ธนา ศรีสุข",
+    "Job_Name": "Engineer I",
+    "Level": "M3"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "108239",
+    "Employee": "John ศรีสุข",
+    "Job_Name": "Technician",
+    "Level": "P3"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "105994",
+    "Employee": "อนันต์ ทองคำ",
+    "Job_Name": "Manager",
+    "Level": "M1"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "432813",
+    "Employee": "อรุณ สุขสันต์",
+    "Job_Name": "Senior Technician",
+    "Level": "M2"
+  },
+  {
+    "Team": "Finance",
+    "GID": "486720",
+    "Employee": "Linh แสงทอง",
+    "Job_Name": "Analyst",
+    "Level": "M1"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "837889",
+    "Employee": "ชัยวัฒน์ Tanaka",
+    "Job_Name": "Technician",
+    "Level": "M3"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "878896",
+    "Employee": "ศิริ Lee",
+    "Job_Name": "Technician",
+    "Level": "P5"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "583663",
+    "Employee": "พิมพ์ Smith",
+    "Job_Name": "Analyst",
+    "Level": "M1"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "977009",
+    "Employee": "ณัฐ Garcia",
+    "Job_Name": "Supervisor",
+    "Level": "M2"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "091775",
+    "Employee": "สมหญิง แสงทอง",
+    "Job_Name": "Supervisor",
+    "Level": "M3"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "696371",
+    "Employee": "John Tanaka",
+    "Job_Name": "Staff Engineer",
+    "Level": "M2"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "723118",
+    "Employee": "John Wong",
+    "Job_Name": "Coordinator",
+    "Level": "M2"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "117921",
+    "Employee": "นภา ศรีสุข",
+    "Job_Name": "Engineer I",
+    "Level": "P2"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "614273",
+    "Employee": "ชัยวัฒน์ รักงาน",
+    "Job_Name": "Engineer I",
+    "Level": "M1"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "574904",
+    "Employee": "John บุญมา",
+    "Job_Name": "Engineer II",
+    "Level": "P3"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "397770",
+    "Employee": "John เจริญผล",
+    "Job_Name": "Supervisor",
+    "Level": "P1"
+  },
+  {
+    "Team": "Finance",
+    "GID": "977187",
+    "Employee": "David มั่นคง",
+    "Job_Name": "Technician",
+    "Level": "P3"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "979327",
+    "Employee": "Kenji เจริญผล",
+    "Job_Name": "Analyst",
+    "Level": "P3"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "021897",
+    "Employee": "ธนา วงศ์ใหญ่",
+    "Job_Name": "Technician",
+    "Level": "M2"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "642014",
+    "Employee": "สมชาย Garcia",
+    "Job_Name": "Manager",
+    "Level": "P3"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "531058",
+    "Employee": "ณัฐ ศรีสุข",
+    "Job_Name": "Coordinator",
+    "Level": "M3"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "982705",
+    "Employee": "Kenji ใจดี",
+    "Job_Name": "Engineer II",
+    "Level": "M3"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "900698",
+    "Employee": "ธนา ใจดี",
+    "Job_Name": "Coordinator",
+    "Level": "M3"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "907573",
+    "Employee": "ธนา Tanaka",
+    "Job_Name": "Engineer I",
+    "Level": "P4"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "771885",
+    "Employee": "ภัทร Kumar",
+    "Job_Name": "Staff Engineer",
+    "Level": "M3"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "913664",
+    "Employee": "สุดา Garcia",
+    "Job_Name": "Senior Technician",
+    "Level": "P4"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "224656",
+    "Employee": "นภา Kumar",
+    "Job_Name": "Engineer I",
+    "Level": "P6"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "034485",
+    "Employee": "Alex ใจดี",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P6"
+  },
+  {
+    "Team": "Finance",
+    "GID": "598757",
+    "Employee": "Alex สุขสันต์",
+    "Job_Name": "Analyst",
+    "Level": "P6"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "209419",
+    "Employee": "อรุณ รักงาน",
+    "Job_Name": "Engineer I",
+    "Level": "M3"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "654741",
+    "Employee": "กมล เจริญผล",
+    "Job_Name": "Analyst",
+    "Level": "P3"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "630597",
+    "Employee": "ศิริ วงศ์ใหญ่",
+    "Job_Name": "Staff Engineer",
+    "Level": "P6"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "286761",
+    "Employee": "ปิยะ Wong",
+    "Job_Name": "Analyst",
+    "Level": "P2"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "616176",
+    "Employee": "พิมพ์ Lee",
+    "Job_Name": "Senior Technician",
+    "Level": "P4"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "369742",
+    "Employee": "อรุณ สุขสันต์",
+    "Job_Name": "Engineer I",
+    "Level": "P2"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "961996",
+    "Employee": "John Kumar",
+    "Job_Name": "Technician",
+    "Level": "M1"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "027601",
+    "Employee": "วิชัย เจริญผล",
+    "Job_Name": "Senior Technician",
+    "Level": "M3"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "662228",
+    "Employee": "นภา Garcia",
+    "Job_Name": "Engineer I",
+    "Level": "P3"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "725479",
+    "Employee": "ณัฐ มั่นคง",
+    "Job_Name": "Coordinator",
+    "Level": "M2"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "293368",
+    "Employee": "Linh Smith",
+    "Job_Name": "Engineer II",
+    "Level": "P5"
+  },
+  {
+    "Team": "Finance",
+    "GID": "613023",
+    "Employee": "Alex Chen",
+    "Job_Name": "Engineer II",
+    "Level": "P1"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "103618",
+    "Employee": "David Lee",
+    "Job_Name": "Specialist",
+    "Level": "P6"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "488490",
+    "Employee": "วิชัย Nguyen",
+    "Job_Name": "Engineer I",
+    "Level": "P5"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "590837",
+    "Employee": "Mei Wong",
+    "Job_Name": "Manager",
+    "Level": "P3"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "346309",
+    "Employee": "Kenji Wong",
+    "Job_Name": "Staff Engineer",
+    "Level": "P3"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "076259",
+    "Employee": "สมชาย Smith",
+    "Job_Name": "Technician",
+    "Level": "P1"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "493949",
+    "Employee": "กมล Smith",
+    "Job_Name": "Senior Technician",
+    "Level": "P5"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "980320",
+    "Employee": "วิชัย Smith",
+    "Job_Name": "Coordinator",
+    "Level": "M1"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "110436",
+    "Employee": "ธนา Kumar",
+    "Job_Name": "Staff Engineer",
+    "Level": "P6"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "906012",
+    "Employee": "Sara Smith",
+    "Job_Name": "Technician",
+    "Level": "P5"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "949014",
+    "Employee": "กมล Wong",
+    "Job_Name": "Senior Technician",
+    "Level": "P3"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "838122",
+    "Employee": "John ศรีสุข",
+    "Job_Name": "Coordinator",
+    "Level": "P5"
+  },
+  {
+    "Team": "Finance",
+    "GID": "264293",
+    "Employee": "Mei สุขสันต์",
+    "Job_Name": "Engineer I",
+    "Level": "P3"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "307367",
+    "Employee": "Kenji สุขสันต์",
+    "Job_Name": "Engineer I",
+    "Level": "P1"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "049032",
+    "Employee": "อนันต์ Nguyen",
+    "Job_Name": "Specialist",
+    "Level": "P1"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "378259",
+    "Employee": "ศิริ Tanaka",
+    "Job_Name": "Supervisor",
+    "Level": "M2"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "602663",
+    "Employee": "Alex มั่นคง",
+    "Job_Name": "Senior Engineer",
+    "Level": "P2"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "366780",
+    "Employee": "ธนา มั่นคง",
+    "Job_Name": "Engineer I",
+    "Level": "M2"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "393774",
+    "Employee": "ณัฐ มั่นคง",
+    "Job_Name": "Senior Engineer",
+    "Level": "P5"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "304594",
+    "Employee": "สมหญิง ทองคำ",
+    "Job_Name": "Senior Engineer",
+    "Level": "P2"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "263207",
+    "Employee": "กมล ทองคำ",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P4"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "817185",
+    "Employee": "กมล Chen",
+    "Job_Name": "Coordinator",
+    "Level": "P3"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "537050",
+    "Employee": "สมชาย มั่นคง",
+    "Job_Name": "Technician",
+    "Level": "P1"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "045066",
+    "Employee": "Mei Wong",
+    "Job_Name": "Manager",
+    "Level": "M2"
+  },
+  {
+    "Team": "Finance",
+    "GID": "369439",
+    "Employee": "David รักงาน",
+    "Job_Name": "Engineer I",
+    "Level": "P6"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "298425",
+    "Employee": "David สุขสันต์",
+    "Job_Name": "Coordinator",
+    "Level": "P5"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "312383",
+    "Employee": "Arjun บุญมา",
+    "Job_Name": "Coordinator",
+    "Level": "P6"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "588082",
+    "Employee": "Kenji Garcia",
+    "Job_Name": "Analyst",
+    "Level": "M2"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "330495",
+    "Employee": "สุดา Smith",
+    "Job_Name": "Engineer I",
+    "Level": "P4"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "458759",
+    "Employee": "John Tanaka",
+    "Job_Name": "Engineer II",
+    "Level": "M2"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "664310",
+    "Employee": "Mei Garcia",
+    "Job_Name": "Senior Engineer",
+    "Level": "P4"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "719548",
+    "Employee": "Arjun ศรีสุข",
+    "Job_Name": "Engineer II",
+    "Level": "P1"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "084031",
+    "Employee": "Alex Chen",
+    "Job_Name": "Staff Engineer",
+    "Level": "M2"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "335038",
+    "Employee": "Nok ศรีสุข",
+    "Job_Name": "Specialist",
+    "Level": "P4"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "471447",
+    "Employee": "Nok Tanaka",
+    "Job_Name": "Senior Technician",
+    "Level": "P6"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "383021",
+    "Employee": "ชัยวัฒน์ Lee",
+    "Job_Name": "Engineer I",
+    "Level": "P6"
+  },
+  {
+    "Team": "Finance",
+    "GID": "315732",
+    "Employee": "วิชัย Smith",
+    "Job_Name": "Analyst",
+    "Level": "P6"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "379084",
+    "Employee": "Alex Tanaka",
+    "Job_Name": "Manager",
+    "Level": "P4"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "826525",
+    "Employee": "Arjun ใจดี",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "M3"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "143438",
+    "Employee": "Arjun แสงทอง",
+    "Job_Name": "Engineer I",
+    "Level": "P2"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "353041",
+    "Employee": "Sara สุขสันต์",
+    "Job_Name": "Analyst",
+    "Level": "M2"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "032067",
+    "Employee": "สมหญิง ใจดี",
+    "Job_Name": "Specialist",
+    "Level": "P2"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "284644",
+    "Employee": "Arjun Lee",
+    "Job_Name": "Engineer I",
+    "Level": "P2"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "400618",
+    "Employee": "พิมพ์ Lee",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P6"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "380755",
+    "Employee": "นภา ใจดี",
+    "Job_Name": "Senior Engineer",
+    "Level": "P2"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "375128",
+    "Employee": "กมล ทองคำ",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P3"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "452983",
+    "Employee": "สุดา แสงทอง",
+    "Job_Name": "Coordinator",
+    "Level": "M3"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "500199",
+    "Employee": "อรุณ Chen",
+    "Job_Name": "Analyst",
+    "Level": "M2"
+  },
+  {
+    "Team": "Finance",
+    "GID": "784255",
+    "Employee": "กมล Nguyen",
+    "Job_Name": "Analyst",
+    "Level": "P2"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "816830",
+    "Employee": "พิมพ์ Smith",
+    "Job_Name": "Staff Engineer",
+    "Level": "P1"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "078367",
+    "Employee": "สมหญิง Wong",
+    "Job_Name": "Engineer I",
+    "Level": "P2"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "386293",
+    "Employee": "สมหญิง ทองคำ",
+    "Job_Name": "Analyst",
+    "Level": "M2"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "288842",
+    "Employee": "อรุณ สุขสันต์",
+    "Job_Name": "Coordinator",
+    "Level": "P4"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "130812",
+    "Employee": "Maria ใจดี",
+    "Job_Name": "Specialist",
+    "Level": "P2"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "330643",
+    "Employee": "อรุณ Smith",
+    "Job_Name": "Specialist",
+    "Level": "P3"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "691450",
+    "Employee": "พิมพ์ สุขสันต์",
+    "Job_Name": "Senior Engineer",
+    "Level": "M2"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "726221",
+    "Employee": "Nok Garcia",
+    "Job_Name": "Supervisor",
+    "Level": "P6"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "507355",
+    "Employee": "อรุณ มั่นคง",
+    "Job_Name": "Manager",
+    "Level": "M1"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "358189",
+    "Employee": "Nok Tanaka",
+    "Job_Name": "Manager",
+    "Level": "P2"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "070916",
+    "Employee": "วิชัย สุขสันต์",
+    "Job_Name": "Technician",
+    "Level": "M1"
+  },
+  {
+    "Team": "Finance",
+    "GID": "665420",
+    "Employee": "วิชัย ใจดี",
+    "Job_Name": "Senior Engineer",
+    "Level": "P6"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "235356",
+    "Employee": "กมล Kumar",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "M1"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "951725",
+    "Employee": "Alex Smith",
+    "Job_Name": "Coordinator",
+    "Level": "P2"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "768361",
+    "Employee": "อรุณ มั่นคง",
+    "Job_Name": "Analyst",
+    "Level": "M1"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "223370",
+    "Employee": "ภัทร ศรีสุข",
+    "Job_Name": "Engineer II",
+    "Level": "M3"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "688888",
+    "Employee": "Nok ใจดี",
+    "Job_Name": "Staff Engineer",
+    "Level": "M3"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "310913",
+    "Employee": "นภา สุขสันต์",
+    "Job_Name": "Coordinator",
+    "Level": "M1"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "302421",
+    "Employee": "Linh ใจดี",
+    "Job_Name": "Senior Technician",
+    "Level": "P6"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "079048",
+    "Employee": "ณัฐ บุญมา",
+    "Job_Name": "Supervisor",
+    "Level": "P2"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "914752",
+    "Employee": "สมชาย Smith",
+    "Job_Name": "Coordinator",
+    "Level": "P6"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "632821",
+    "Employee": "Arjun Wong",
+    "Job_Name": "Analyst",
+    "Level": "P6"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "856597",
+    "Employee": "นภา เจริญผล",
+    "Job_Name": "Specialist",
+    "Level": "P5"
+  },
+  {
+    "Team": "Finance",
+    "GID": "805929",
+    "Employee": "Kenji ศรีสุข",
+    "Job_Name": "Supervisor",
+    "Level": "P4"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "919185",
+    "Employee": "Mei Lee",
+    "Job_Name": "Manager",
+    "Level": "P2"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "221757",
+    "Employee": "อนันต์ Lee",
+    "Job_Name": "Senior Engineer",
+    "Level": "M1"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "724447",
+    "Employee": "สมชาย Lee",
+    "Job_Name": "Analyst",
+    "Level": "P1"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "135070",
+    "Employee": "Kenji ศรีสุข",
+    "Job_Name": "Analyst",
+    "Level": "P6"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "065673",
+    "Employee": "Maria Chen",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "M2"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "414486",
+    "Employee": "John Garcia",
+    "Job_Name": "Staff Engineer",
+    "Level": "P3"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "666170",
+    "Employee": "ภัทร มั่นคง",
+    "Job_Name": "Manager",
+    "Level": "P3"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "700074",
+    "Employee": "ปิยะ Tanaka",
+    "Job_Name": "Engineer II",
+    "Level": "P6"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "394960",
+    "Employee": "ธนา สุขสันต์",
+    "Job_Name": "Supervisor",
+    "Level": "M2"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "483556",
+    "Employee": "John Smith",
+    "Job_Name": "Senior Engineer",
+    "Level": "M3"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "356254",
+    "Employee": "ปิยะ แสงทอง",
+    "Job_Name": "Specialist",
+    "Level": "M1"
+  },
+  {
+    "Team": "Finance",
+    "GID": "569661",
+    "Employee": "Nok สุขสันต์",
+    "Job_Name": "Engineer I",
+    "Level": "M2"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "654241",
+    "Employee": "ศิริ Wong",
+    "Job_Name": "Staff Engineer",
+    "Level": "P3"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "046212",
+    "Employee": "พิมพ์ วงศ์ใหญ่",
+    "Job_Name": "Engineer II",
+    "Level": "P4"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "553006",
+    "Employee": "Linh รักงาน",
+    "Job_Name": "Technician",
+    "Level": "P3"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "852735",
+    "Employee": "Kenji Garcia",
+    "Job_Name": "Engineer I",
+    "Level": "M2"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "173583",
+    "Employee": "สมหญิง มั่นคง",
+    "Job_Name": "Manager",
+    "Level": "P6"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "367161",
+    "Employee": "Alex ทองคำ",
+    "Job_Name": "Staff Engineer",
+    "Level": "P4"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "625798",
+    "Employee": "ศิริ สุขสันต์",
+    "Job_Name": "Engineer II",
+    "Level": "P2"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "829237",
+    "Employee": "สมหญิง บุญมา",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "M3"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "529518",
+    "Employee": "Nok วงศ์ใหญ่",
+    "Job_Name": "Analyst",
+    "Level": "P1"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "222513",
+    "Employee": "สมชาย Lee",
+    "Job_Name": "Staff Engineer",
+    "Level": "M2"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "073473",
+    "Employee": "Sara ใจดี",
+    "Job_Name": "Technician",
+    "Level": "P6"
+  },
+  {
+    "Team": "Finance",
+    "GID": "880060",
+    "Employee": "สมชาย บุญมา",
+    "Job_Name": "Technician",
+    "Level": "M1"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "316539",
+    "Employee": "David ทองคำ",
+    "Job_Name": "Senior Engineer",
+    "Level": "P1"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "718335",
+    "Employee": "นภา มั่นคง",
+    "Job_Name": "Engineer I",
+    "Level": "M1"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "921952",
+    "Employee": "สุดา แสงทอง",
+    "Job_Name": "Analyst",
+    "Level": "M3"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "509181",
+    "Employee": "Kenji Lee",
+    "Job_Name": "Analyst",
+    "Level": "M1"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "879958",
+    "Employee": "อรุณ มั่นคง",
+    "Job_Name": "Technician",
+    "Level": "M2"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "222707",
+    "Employee": "ภัทร บุญมา",
+    "Job_Name": "Senior Technician",
+    "Level": "P2"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "641525",
+    "Employee": "ปิยะ Smith",
+    "Job_Name": "Senior Technician",
+    "Level": "M3"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "056520",
+    "Employee": "ศิริ Wong",
+    "Job_Name": "Manager",
+    "Level": "P1"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "746504",
+    "Employee": "Kenji Wong",
+    "Job_Name": "Senior Technician",
+    "Level": "P6"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "303539",
+    "Employee": "ธนา ศรีสุข",
+    "Job_Name": "Engineer I",
+    "Level": "P1"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "244465",
+    "Employee": "Nok เจริญผล",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P5"
+  },
+  {
+    "Team": "Finance",
+    "GID": "268141",
+    "Employee": "ธนา Tanaka",
+    "Job_Name": "Manager",
+    "Level": "P4"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "534701",
+    "Employee": "สุดา ศรีสุข",
+    "Job_Name": "Supervisor",
+    "Level": "P2"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "639343",
+    "Employee": "พิมพ์ บุญมา",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "M3"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "440891",
+    "Employee": "Sara Lee",
+    "Job_Name": "Technician",
+    "Level": "P3"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "750012",
+    "Employee": "อนันต์ Kumar",
+    "Job_Name": "Senior Technician",
+    "Level": "M1"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "093057",
+    "Employee": "David เจริญผล",
+    "Job_Name": "Staff Engineer",
+    "Level": "P4"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "375526",
+    "Employee": "ณัฐ Smith",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P5"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "912076",
+    "Employee": "Linh สุขสันต์",
+    "Job_Name": "Engineer II",
+    "Level": "P2"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "416145",
+    "Employee": "สมหญิง สุขสันต์",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P4"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "359178",
+    "Employee": "ณัฐ Garcia",
+    "Job_Name": "Analyst",
+    "Level": "M2"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "789549",
+    "Employee": "กมล Nguyen",
+    "Job_Name": "Specialist",
+    "Level": "P5"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "601423",
+    "Employee": "ภัทร Garcia",
+    "Job_Name": "Technician",
+    "Level": "P1"
+  },
+  {
+    "Team": "Finance",
+    "GID": "905265",
+    "Employee": "สมหญิง บุญมา",
+    "Job_Name": "Engineer II",
+    "Level": "P6"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "894219",
+    "Employee": "ปิยะ บุญมา",
+    "Job_Name": "Senior Technician",
+    "Level": "P2"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "021075",
+    "Employee": "อนันต์ Tanaka",
+    "Job_Name": "Staff Engineer",
+    "Level": "P3"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "179438",
+    "Employee": "ณัฐ วงศ์ใหญ่",
+    "Job_Name": "Engineer II",
+    "Level": "M3"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "494156",
+    "Employee": "กมล Chen",
+    "Job_Name": "Senior Technician",
+    "Level": "P5"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "971769",
+    "Employee": "ณัฐ มั่นคง",
+    "Job_Name": "Engineer II",
+    "Level": "M2"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "345595",
+    "Employee": "สมชาย Nguyen",
+    "Job_Name": "Senior Engineer",
+    "Level": "P6"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "347243",
+    "Employee": "อรุณ เจริญผล",
+    "Job_Name": "Technician",
+    "Level": "P1"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "289818",
+    "Employee": "Nok มั่นคง",
+    "Job_Name": "Technician",
+    "Level": "M3"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "161574",
+    "Employee": "สมชาย Nguyen",
+    "Job_Name": "Coordinator",
+    "Level": "P5"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "685305",
+    "Employee": "สมหญิง Smith",
+    "Job_Name": "Supervisor",
+    "Level": "P5"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "094307",
+    "Employee": "ปิยะ ทองคำ",
+    "Job_Name": "Senior Technician",
+    "Level": "P2"
+  },
+  {
+    "Team": "Finance",
+    "GID": "133074",
+    "Employee": "ณัฐ Wong",
+    "Job_Name": "Senior Technician",
+    "Level": "M1"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "692712",
+    "Employee": "Linh Kumar",
+    "Job_Name": "Engineer II",
+    "Level": "P3"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "566857",
+    "Employee": "Maria Chen",
+    "Job_Name": "Engineer II",
+    "Level": "P4"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "741608",
+    "Employee": "Alex Garcia",
+    "Job_Name": "Engineer II",
+    "Level": "P6"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "319108",
+    "Employee": "Alex Kumar",
+    "Job_Name": "Senior Technician",
+    "Level": "P6"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "174706",
+    "Employee": "สุดา แสงทอง",
+    "Job_Name": "Coordinator",
+    "Level": "P4"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "747234",
+    "Employee": "Linh Nguyen",
+    "Job_Name": "Staff Engineer",
+    "Level": "P6"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "144466",
+    "Employee": "สมชาย Garcia",
+    "Job_Name": "Senior Technician",
+    "Level": "P3"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "002334",
+    "Employee": "อนันต์ บุญมา",
+    "Job_Name": "Senior Technician",
+    "Level": "P2"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "868806",
+    "Employee": "อรุณ แสงทอง",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P1"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "997633",
+    "Employee": "วิชัย บุญมา",
+    "Job_Name": "Senior Engineer",
+    "Level": "M2"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "351305",
+    "Employee": "Nok วงศ์ใหญ่",
+    "Job_Name": "Engineer II",
+    "Level": "P4"
+  },
+  {
+    "Team": "Finance",
+    "GID": "606890",
+    "Employee": "Sara รักงาน",
+    "Job_Name": "Supervisor",
+    "Level": "M2"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "741786",
+    "Employee": "Maria เจริญผล",
+    "Job_Name": "Coordinator",
+    "Level": "P6"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "715899",
+    "Employee": "ธนา เจริญผล",
+    "Job_Name": "Staff Engineer",
+    "Level": "P4"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "731392",
+    "Employee": "ธนา Chen",
+    "Job_Name": "Senior Technician",
+    "Level": "P3"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "947618",
+    "Employee": "อนันต์ บุญมา",
+    "Job_Name": "Supervisor",
+    "Level": "P3"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "077039",
+    "Employee": "ณัฐ Tanaka",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "M3"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "346633",
+    "Employee": "Alex Garcia",
+    "Job_Name": "Coordinator",
+    "Level": "P4"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "544616",
+    "Employee": "อรุณ Garcia",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P3"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "364357",
+    "Employee": "Linh Smith",
+    "Job_Name": "Technician",
+    "Level": "M2"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "377735",
+    "Employee": "สุดา บุญมา",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P5"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "453781",
+    "Employee": "สุดา วงศ์ใหญ่",
+    "Job_Name": "Senior Technician",
+    "Level": "P6"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "450151",
+    "Employee": "อนันต์ แสงทอง",
+    "Job_Name": "Supervisor",
+    "Level": "P5"
+  },
+  {
+    "Team": "Finance",
+    "GID": "543383",
+    "Employee": "Kenji รักงาน",
+    "Job_Name": "Engineer II",
+    "Level": "M1"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "408493",
+    "Employee": "อนันต์ เจริญผล",
+    "Job_Name": "Coordinator",
+    "Level": "P2"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "055733",
+    "Employee": "John Kumar",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P1"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "653130",
+    "Employee": "ธนา Smith",
+    "Job_Name": "Staff Engineer",
+    "Level": "P5"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "680300",
+    "Employee": "Arjun Lee",
+    "Job_Name": "Technician",
+    "Level": "P6"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "766291",
+    "Employee": "Nok ใจดี",
+    "Job_Name": "Manager",
+    "Level": "P6"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "755420",
+    "Employee": "วิชัย ศรีสุข",
+    "Job_Name": "Senior Engineer",
+    "Level": "P6"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "284267",
+    "Employee": "ภัทร บุญมา",
+    "Job_Name": "Coordinator",
+    "Level": "M3"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "223607",
+    "Employee": "อรุณ Garcia",
+    "Job_Name": "Engineer II",
+    "Level": "M2"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "326714",
+    "Employee": "ณัฐ รักงาน",
+    "Job_Name": "Engineer II",
+    "Level": "P6"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "942181",
+    "Employee": "วิชัย บุญมา",
+    "Job_Name": "Staff Engineer",
+    "Level": "P1"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "063511",
+    "Employee": "สมชาย Wong",
+    "Job_Name": "Analyst",
+    "Level": "M3"
+  },
+  {
+    "Team": "Finance",
+    "GID": "279352",
+    "Employee": "สมชาย สุขสันต์",
+    "Job_Name": "Specialist",
+    "Level": "P4"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "273613",
+    "Employee": "กมล รักงาน",
+    "Job_Name": "Engineer II",
+    "Level": "M1"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "227431",
+    "Employee": "พิมพ์ Kumar",
+    "Job_Name": "Engineer I",
+    "Level": "M3"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "269443",
+    "Employee": "ศิริ ทองคำ",
+    "Job_Name": "Technician",
+    "Level": "M1"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "184319",
+    "Employee": "สุดา Garcia",
+    "Job_Name": "Coordinator",
+    "Level": "M2"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "555144",
+    "Employee": "สมชาย รักงาน",
+    "Job_Name": "Coordinator",
+    "Level": "M2"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "814375",
+    "Employee": "ศิริ ศรีสุข",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "M2"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "542311",
+    "Employee": "สมชาย ใจดี",
+    "Job_Name": "Senior Technician",
+    "Level": "P3"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "038127",
+    "Employee": "วิชัย Wong",
+    "Job_Name": "Senior Engineer",
+    "Level": "P2"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "388705",
+    "Employee": "อนันต์ บุญมา",
+    "Job_Name": "Engineer II",
+    "Level": "P1"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "641103",
+    "Employee": "Maria บุญมา",
+    "Job_Name": "Engineer II",
+    "Level": "P5"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "780886",
+    "Employee": "ณัฐ Tanaka",
+    "Job_Name": "Engineer II",
+    "Level": "M3"
+  },
+  {
+    "Team": "Finance",
+    "GID": "928666",
+    "Employee": "ศิริ รักงาน",
+    "Job_Name": "Senior Technician",
+    "Level": "M3"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "776001",
+    "Employee": "John Wong",
+    "Job_Name": "Engineer I",
+    "Level": "P1"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "176509",
+    "Employee": "Maria Smith",
+    "Job_Name": "Engineer I",
+    "Level": "P1"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "750761",
+    "Employee": "Kenji มั่นคง",
+    "Job_Name": "Engineer II",
+    "Level": "P1"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "715041",
+    "Employee": "กมล Chen",
+    "Job_Name": "Senior Engineer",
+    "Level": "M2"
+  },
+  {
+    "Team": "Recording Head Ops",
+    "GID": "092406",
+    "Employee": "Mei เจริญผล",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "M2"
+  },
+  {
+    "Team": "Media Engineering",
+    "GID": "492784",
+    "Employee": "ณัฐ แสงทอง",
+    "Job_Name": "Specialist",
+    "Level": "P4"
+  },
+  {
+    "Team": "Test Engineering",
+    "GID": "552577",
+    "Employee": "สุดา บุญมา",
+    "Job_Name": "Engineer I",
+    "Level": "P5"
+  },
+  {
+    "Team": "Quality Assurance",
+    "GID": "104791",
+    "Employee": "Nok ทองคำ",
+    "Job_Name": "Senior Technician",
+    "Level": "P2"
+  },
+  {
+    "Team": "Supply Chain",
+    "GID": "810487",
+    "Employee": "นภา Wong",
+    "Job_Name": "Technician",
+    "Level": "M3"
+  },
+  {
+    "Team": "Facilities",
+    "GID": "319962",
+    "Employee": "สมชาย Kumar",
+    "Job_Name": "Principal Engineer, Advanced Process Development",
+    "Level": "P1"
+  },
+  {
+    "Team": "Human Resources",
+    "GID": "241203",
+    "Employee": "ชัยวัฒน์ Smith",
+    "Job_Name": "Technician",
+    "Level": "M3"
+  },
+  {
+    "Team": "Finance",
+    "GID": "480495",
+    "Employee": "ธนา แสงทอง",
+    "Job_Name": "Technician",
+    "Level": "P5"
+  },
+  {
+    "Team": "IT Infrastructure",
+    "GID": "603427",
+    "Employee": "อนันต์ Smith",
+    "Job_Name": "Staff Engineer",
+    "Level": "M1"
+  },
+  {
+    "Team": "Process Engineering",
+    "GID": "093286",
+    "Employee": "Mei Chen",
+    "Job_Name": "Coordinator",
+    "Level": "M2"
+  },
+  {
+    "Team": "Product Development & Advanced Manufacturing Technology Center of Excellence (Korat Campus)",
+    "GID": "669933",
+    "Employee": "Nok มั่นคง",
+    "Job_Name": "Engineer II",
+    "Level": "M3"
+  },
+  {
+    "Team": "Wafer Fab",
+    "GID": "564922",
+    "Employee": "สมชาย Wong",
+    "Job_Name": "Coordinator",
+    "Level": "M3"
+  }
+]

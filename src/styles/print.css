@@ -1,0 +1,71 @@
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  #root {
+    background: #fff !important;
+    color: #000 !important;
+    height: auto;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    font-family: 'Kanit', sans-serif;
+    color: #000;
+  }
+
+  .print-area h1 {
+    font-size: 18pt;
+    margin: 0 0 4pt;
+  }
+
+  .print-area .print-meta {
+    font-size: 10pt;
+    margin-bottom: 10pt;
+  }
+
+  .print-area table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .print-area th,
+  .print-area td {
+    border: 1px solid #000;
+    padding: 6pt 5pt;
+    font-size: 10pt;
+    color: #000;
+    background: #fff;
+    position: static;
+  }
+
+  .print-area td.sign {
+    width: 30%;
+    height: 26pt;
+  }
+
+  .print-area tr {
+    page-break-inside: avoid;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
