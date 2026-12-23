@@ -68,3 +68,33 @@ Chrome, 1920×1080 unless noted, 200 fake names. "Speed" is the first column in 
 1. Open `…/?debug=1`, click to enter, and look at the box in the top-right corner.
 2. The name speed should read about **0.034**, as on any other machine.
 3. If "reduced motion" says **ON**, that confirms the cause on that laptop.
+
+## QA checklist (round 2)
+
+Checked in headless Chrome with fake data unless noted.
+
+**Speed bug**
+- [verified] Every suspect is listed with file, line and status.
+- [verified, with a different result] Stream speed under `simulateHz=144` and `240` matches normal within 5 % after the fix. It also matched **before** the fix: refresh rate was not the cause. The before/after difference shows with reduced motion on.
+- [verified] 10 minutes idle with 10 page switches: always 3 loops and 0.0340 screens/s.
+- [verified by automated test] A hidden tab pauses all loops and resumes without a jump (simulated visibility change).
+- [verified] Same relative speed at 1366×768 and 1920×1080.
+- [verified] No `requestAnimationFrame` / `setInterval` outside `useFrameLoop.ts` and the simulator, except the print wait (justified `eslint-disable`).
+- **[needs user check on affected laptop]** `?debug=1` shows the real refresh rate and about 0.034 screens/s; note whether it says reduced motion is ON.
+
+**Simulation page**
+- [verified] Has the nav bar; linked from the nav, History and Settings; `#/dev/simulate` redirects.
+- [verified in code] Linked from the Stage host-bar menu, and disabled there during a reveal.
+
+**Pacing**
+- [verified] Preview at 0.5× takes twice as long and at 2× half as long; the riser sound's length follows (4.3 s → 8.4 s / 2.2 s). **[needs user check]** how it sounds on real speakers.
+- [verified] Press Space stages wait, holding the key does not skip stages, Auto stages continue after their hold. A continuous batch pauses at a Space stage.
+- [verified] 10 prizes with Graduated: rank 10 played by itself in 6.7 s; rank 1 waited 8 times. Rules for all ranks also covered by an automated test.
+- [verified] Refresh in the middle of a reveal, after changing the settings: same winner, original pacing.
+- [verified] Previews add no rounds or draws.
+
+**Data and checks**
+- [verified] Data made by the old build, including an unfinished reveal, is identical in every store after opening the new build, and resumes with the same winner and its old pacing.
+- [verified by automated test] An old backup restores in full.
+- [verified] New text exists in Thai and English (the types require both).
+- [verified] typecheck, lint, 185 tests and build pass; `src/core/draw` is unchanged.
