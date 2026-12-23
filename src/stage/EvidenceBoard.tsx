@@ -1,30 +1,21 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Employee, Prize } from '../core/types';
 import type { Evidence } from '../core/reveal/revealPlan';
 import { maskGid } from '../core/reveal/revealPlan';
 import { useT } from '../i18n';
+import { progress } from '../fx/motion';
+import { useFrameLoop } from '../fx/useFrameLoop';
 import s from './stage.module.css';
 
 function useTweenNumber(target: number, ms = 700): number {
   const [v, setV] = useState(target);
-  const from = useRef(target);
-  useEffect(() => {
-    const start = performance.now();
-    const a = from.current;
-    let raf = 0;
-    const loop = (now: number) => {
-      const k = Math.min(1, (now - start) / ms);
-      const val = Math.round(a + (target - a) * (1 - Math.pow(1 - k, 3)));
-      setV(val);
-      if (k < 1) raf = requestAnimationFrame(loop);
-      else from.current = target;
-    };
-    raf = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(raf);
-      from.current = target;
-    };
-  }, [target, ms]);
+  const tween = useRef({ from: target, to: target, start: 0 });
+  if (tween.current.to !== target) tween.current = { from: v, to: target, start: performance.now() };
+  useFrameLoop((_dt, now) => {
+    const { from, start } = tween.current;
+    const k = progress(now, start, ms);
+    setV(k >= 1 ? target : Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3))));
+  }, v !== target);
   return v;
 }
 

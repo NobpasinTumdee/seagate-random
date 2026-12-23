@@ -10,6 +10,11 @@ import { HistoryPage } from './pages/HistoryPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { DevSimulatePage } from './pages/DevSimulatePage';
 import { StagePage } from './stage/StagePage';
+import { DebugOverlay } from './debug/DebugOverlay';
+import { readFlag } from './debug/flags';
+
+/** Read once: the overlay stays on while navigating, until the page is reloaded without the flag. */
+const DEBUG = readFlag('debug') === '1';
 
 function Loading() {
   const { t } = useT();
@@ -42,6 +47,7 @@ export function App() {
             </HashRouter>
           </PrintProvider>
         </AppDataProvider>
+        {DEBUG ? <DebugOverlay /> : null}
       </ToastProvider>
     </LanguageProvider>
   );

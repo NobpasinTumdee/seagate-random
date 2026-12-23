@@ -1,43 +1,37 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { useFrameLoop } from '../fx/useFrameLoop';
 
 export interface Cue {
   at: number;
   fn: () => void;
 }
 
+/** A slow frame may advance a scene by at most this much; a hidden tab pauses it entirely. */
+const MAX_SCENE_DT_SEC = 0.25;
+
 /**
- * Per-scene clock driven by requestAnimationFrame. Visuals and sound cues share this
- * single clock (sound is never on a separate setTimeout). Cancelled on unmount.
- * If the tab was hidden and the clock jumps, stale cues are dropped silently.
+ * Per-scene clock driven by the shared frame loop. Visuals and sound cues share this
+ * single clock (sound is never on a separate setTimeout). Stops on unmount.
  */
 export function useSceneClock(cues: Cue[] = [], onFrame?: (ms: number) => void): number {
   const [ms, setMs] = useState(0);
-  const cuesRef = useRef(cues);
-  cuesRef.current = cues;
-  const frameRef = useRef(onFrame);
-  frameRef.current = onFrame;
+  const elapsed = useRef(0);
+  const fired = useRef(new Set<number>());
 
-  useEffect(() => {
-    let raf = 0;
-    const start = performance.now();
-    const fired = new Set<number>();
-    const loop = (now: number) => {
-      const e = now - start;
-      const list = cuesRef.current;
-      for (let i = 0; i < list.length; i++) {
-        const c = list[i]!;
-        if (!fired.has(i) && e >= c.at) {
-          fired.add(i);
-          if (e - c.at < 1200) c.fn();
-        }
-      }
-      frameRef.current?.(e);
+  useFrameLoop(
+    (dt) => {
+      const e = (elapsed.current += dt * 1000);
+      cues.forEach((c, i) => {
+        if (fired.current.has(i) || e < c.at) return;
+        fired.current.add(i);
+        c.fn();
+      });
+      onFrame?.(e);
       setMs(e);
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, []);
+    },
+    true,
+    MAX_SCENE_DT_SEC,
+  );
 
   return ms;
 }
@@ -51,6 +45,14 @@ export const easeInOutCubic = (x: number) => {
 export const easeOutQuint = (x: number) => 1 - Math.pow(1 - clamp01(x), 5);
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@<>/\\[]{}=+*';
-export function randomGlyph(): string {
-  return GLYPHS[Math.floor(Math.random() * GLYPHS.length)]!;
+/** How long one scrambled character stays on screen. */
+const GLYPH_MS = 45;
+/**
+ * Scrambled character for position `i` at scene time `ms`. Depends on time only, so the text
+ * flickers at the same rate on every monitor (it used to change on every rendered frame).
+ */
+export function scrambleGlyph(ms: number, i: number): string {
+  let h = Math.imul(Math.floor(ms / GLYPH_MS) + 1, 0x9e3779b1) ^ Math.imul(i + 1, 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);
+  return GLYPHS[((h ^ (h >>> 13)) >>> 0) % GLYPHS.length]!;
 }

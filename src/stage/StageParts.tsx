@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { DrawRecord, Employee, Prize, Round } from '../core/types';
 import { confirmedWinners } from '../core/round/roundEngine';
 import { goldSalungLabel, sumPrizes } from '../core/format/prizeLabel';
 import { audio } from '../audio/AudioEngine';
 import { useT } from '../i18n';
+import { stepStream, streamColumn } from '../fx/motion';
+import { useFrameLoop } from '../fx/useFrameLoop';
 import { FitText } from '../components/FitText';
 import { Button } from '../components/Button';
 import { Modal } from '../components/Modal';
@@ -22,16 +24,50 @@ export function Logo({ title }: { title: string }) {
   );
 }
 
+const STREAM_ROWS = 26;
+
+/**
+ * Falling names behind the idle screen. Driven by the shared loop and measured in screen heights
+ * per second, so it looks the same on every monitor and ignores the OS "reduce motion" setting
+ * (a CSS override of that setting used to make it race, see docs/BUGFIX-animation-speed.md).
+ */
 function DataStream({ eligible, quality }: { eligible: Employee[]; quality: 'high' | 'medium' | 'low' }) {
   const cols = quality === 'low' ? 5 : quality === 'medium' ? 8 : 12;
+  // Keep the same names on screen when a data refresh returns an equal pool in a new array.
+  const signature = useMemo(() => eligible.map((e) => e.GID).join('|'), [eligible]);
   const columns = useMemo(() => {
     if (!eligible.length) return [];
-    return Array.from({ length: cols }, () => Array.from({ length: 26 }, () => eligible[Math.floor(Math.random() * eligible.length)]!));
-  }, [eligible, cols]);
+    return Array.from({ length: cols }, () => Array.from({ length: STREAM_ROWS }, () => eligible[Math.floor(Math.random() * eligible.length)]!));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signature, cols]);
+  const wrap = useRef<HTMLDivElement>(null);
+  const loop = useRef(1);
+  const states = useRef(Array.from({ length: 12 }, (_, i) => streamColumn(i)));
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const col = wrap.current?.firstElementChild as HTMLElement | null;
+      if (col) loop.current = col.offsetHeight / 2 / window.innerHeight;
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [columns]);
+
+  useFrameLoop((dt) => {
+    const vh = window.innerHeight;
+    const els = wrap.current?.children;
+    if (!els) return;
+    for (let i = 0; i < els.length; i++) {
+      const st = (states.current[i] = stepStream(states.current[i]!, dt, loop.current));
+      (els[i] as HTMLElement).style.transform = `translate(-50%, ${((st.pos - loop.current) * vh).toFixed(2)}px)`;
+    }
+  }, columns.length > 0);
+
   return (
-    <div className={s.stream} aria-hidden>
+    <div className={s.stream} aria-hidden ref={wrap}>
       {columns.map((col, i) => (
-        <div key={i} className={s.streamCol} style={{ left: `${(i + 0.5) * (100 / cols)}%`, animationDuration: `${22 + (i % 5) * 6}s`, animationDelay: `${-i * 3.7}s` }}>
+        <div key={i} data-stream-col={i} className={s.streamCol} style={{ left: `${(i + 0.5) * (100 / cols)}%` }}>
           {[...col, ...col].map((e, j) => (
             <div key={j}>
               {e.Employee} <span>{e.GID}</span>
@@ -247,22 +283,16 @@ export function ResumeScreen({ draw, onPlay, onShow }: { draw: DrawRecord; onPla
 export function TimerOverlay({ seconds, onClose }: { seconds: number; onClose: () => void }) {
   const { t } = useT();
   const [left, setLeft] = useState(seconds);
-  useEffect(() => {
-    const start = performance.now();
-    let lastShown = seconds;
-    const id = window.setInterval(() => {
-      const l = Math.max(0, seconds - Math.floor((performance.now() - start) / 1000));
-      if (l !== lastShown) {
-        lastShown = l;
-        setLeft(l);
-        if (l === 0) audio.play('impact');
-        else if (l <= 5) audio.play('lock', { gain: 0.6 });
-        else audio.play('tick');
-      }
-      if (l === 0) clearInterval(id);
-    }, 100);
-    return () => clearInterval(id);
-  }, [seconds]);
+  const [start] = useState(() => performance.now());
+  // From the start timestamp, so the clock is right even after a slow frame or a hidden tab.
+  useFrameLoop((_dt, now) => {
+    const l = Math.min(seconds, Math.max(0, seconds - Math.floor((now - start) / 1000)));
+    if (l === left) return;
+    setLeft(l);
+    if (l === 0) audio.play('impact');
+    else if (l <= 5) audio.play('lock', { gain: 0.6 });
+    else audio.play('tick');
+  }, left > 0);
   return (
     <div className={s.timerOverlay} onClick={onClose}>
       <div className={s.timerTitle}>{t('timer.title')}</div>
@@ -310,29 +340,26 @@ export function ShortcutsModal({ onClose }: { onClose: () => void }) {
 
 export function ContinuousCountdown({ seconds, paused, onDone }: { seconds: number; paused: boolean; onDone: () => void }) {
   const { t } = useT();
-  const [left, setLeft] = useState(seconds * 1000);
+  const total = seconds * 1000;
+  const [left, setLeft] = useState(total);
+  const elapsed = useRef(0);
   const done = useRef(false);
-  const cb = useRef(onDone);
-  cb.current = onDone;
-  useEffect(() => {
-    if (paused) return;
-    let last = performance.now();
-    const id = window.setInterval(() => {
-      const now = performance.now();
-      const dt = now - last;
-      last = now;
-      setLeft((l) => {
-        const n = Math.max(0, l - dt);
-        if (n === 0 && !done.current) {
-          done.current = true;
-          setTimeout(() => cb.current(), 0);
-        }
-        return n;
-      });
-    }, 100);
-    return () => clearInterval(id);
-  }, [paused]);
-  const frac = left / (seconds * 1000);
+  // Counts visible time only: hiding the tab pauses it, so nobody is drawn while no one is looking.
+  useFrameLoop(
+    (dt) => {
+      if (done.current) return;
+      elapsed.current += dt * 1000;
+      const l = Math.max(0, total - elapsed.current);
+      setLeft(Math.ceil(l / 50) * 50);
+      if (l === 0) {
+        done.current = true;
+        onDone();
+      }
+    },
+    !paused,
+    1,
+  );
+  const frac = left / total;
   return (
     <div className={s.contCountdown}>
       <svg viewBox="0 0 40 40">

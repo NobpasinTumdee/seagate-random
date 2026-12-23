@@ -20,6 +20,8 @@ export function PrintProvider({ children }: { children: ReactNode }) {
     if (!job) return;
     const after = () => setJob(null);
     window.addEventListener('afterprint', after);
+    // One-shot wait for the print layout to paint, not an animation.
+    // eslint-disable-next-line no-restricted-globals
     const id = requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
     return () => {
       cancelAnimationFrame(id);

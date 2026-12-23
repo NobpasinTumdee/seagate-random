@@ -5,7 +5,7 @@ import { audio } from '../../audio/AudioEngine';
 import { useT } from '../../i18n';
 import { FitText } from '../../components/FitText';
 import { HDD, HddSvg, polar, zonePath } from './Hdd';
-import { clamp01, easeOutCubic, randomGlyph, useSceneClock, type Cue } from '../useSceneClock';
+import { clamp01, easeOutCubic, scrambleGlyph, useSceneClock, type Cue } from '../useSceneClock';
 import s from '../stage.module.css';
 
 const ZONE_COLORS = ['#0b3a20', '#14552f', '#0e3326', '#1f6a38', '#0a2a1b', '#1a5a35'];
@@ -199,7 +199,7 @@ export function LevelScene({ winner, options, durationMs, onReveal }: { winner: 
       <div className={s.flapBoard}>
         {padded.split('').map((ch, i) => {
           const locked = ms >= lockAt(i);
-          const shown = locked ? ch : ms < 200 ? ' ' : (pool[Math.floor(ms / 70 + i) % pool.length]!.padEnd(len, ' ')[i] ?? randomGlyph());
+          const shown = locked ? ch : ms < 200 ? ' ' : (pool[Math.floor(ms / 70 + i) % pool.length]!.padEnd(len, ' ')[i] ?? scrambleGlyph(ms, i));
           return (
             <div key={i} className={`${s.flap} ${locked ? s.flapLocked : ''}`}>
               <span key={locked ? 'l' : Math.floor(ms / 70)} className={s.flapChar}>
@@ -222,7 +222,7 @@ export function DecryptText({ text, ms, startMs, endMs, className }: { text: str
     <span className={className}>
       {chars.map((c, i) => (
         <span key={i} className={i < n ? s.decOk : s.decRand}>
-          {i < n || c === ' ' ? c : randomGlyph()}
+          {i < n || c === ' ' ? c : scrambleGlyph(ms, i)}
         </span>
       ))}
     </span>

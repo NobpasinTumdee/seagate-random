@@ -180,11 +180,9 @@ th {
   background: transparent;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+/*
+ * Do NOT shorten animation-duration for prefers-reduced-motion: a looping animation then restarts
+ * every frame, so things race and strobe instead of calming down (docs/BUGFIX-animation-speed.md).
+ * The show must look the same on every laptop; only the shaking effects are switched off, see
+ * stage.module.css.
+ */

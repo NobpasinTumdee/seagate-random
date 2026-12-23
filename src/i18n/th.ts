@@ -486,6 +486,13 @@ export const th = {
   'err.repo.emptyRound': 'รอบต้องมีอย่างน้อย 1 รางวัล',
   'err.viewOnly': 'แท็บนี้ดูได้อย่างเดียว',
 
+  'debug.fps': 'FPS จริง: {fps}',
+  'debug.loops': 'ลูปที่ทำงาน: {count} (รวมกล่องนี้)',
+  'debug.speed': 'ความเร็วรายชื่อ: {speed} จอ/วินาที',
+  'debug.screen': 'จอ: {w}×{h} @{dpr}x',
+  'debug.reducedOn': 'ระบบปิดเอฟเฟกต์ภาพเคลื่อนไหว (reduced motion): เปิดอยู่',
+  'debug.reducedOff': 'reduced motion: ปิด',
+  'debug.simulated': 'SIMULATED {hz} Hz',
   'sim.title': 'ทดสอบความยุติธรรม (Simulation)',
   'sim.desc': 'สุ่มจำลองบน pool ปัจจุบันด้วยฟังก์ชันเดียวกับของจริง (secureRandomInt) — ไม่มีการเขียนลงฐานข้อมูล',
   'sim.iterations': 'จำนวนครั้ง',

@@ -81,20 +81,12 @@
   font-size: clamp(10px, 0.8vw, 15px);
   color: var(--green-neon);
   white-space: nowrap;
-  line-height: 2.1;
-  animation: streamDown linear infinite;
+  /* 26 rows must always cover the screen, or a gap shows at the bottom on tall screens. */
+  line-height: max(2.1em, 4vh);
   will-change: transform;
 }
 .streamCol span {
   opacity: 0.5;
-}
-@keyframes streamDown {
-  from {
-    transform: translate(-50%, -50%);
-  }
-  to {
-    transform: translate(-50%, 0%);
-  }
 }
 .logoWrap {
   position: relative;
@@ -1544,4 +1536,14 @@
   color: var(--green-neon);
   text-shadow: var(--glow-green);
   text-align: center;
+}
+
+/* OS "reduce motion": drop the shaking only. Never shorten durations here (see global.css). */
+@media (prefers-reduced-motion: reduce) {
+  .glitch,
+  .glitchText::before,
+  .glitchText::after,
+  .shake {
+    animation: none;
+  }
 }

@@ -1,0 +1,20 @@
+.overlay {
+  position: fixed;
+  right: 8px;
+  top: 8px;
+  z-index: 5000;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--green-neon);
+  font: 12px/1.5 var(--font-mono);
+  pointer-events: none;
+}
+.warn {
+  color: var(--gold);
+}
+.sim {
+  color: #ff9d3c;
+  font-weight: 700;
+}

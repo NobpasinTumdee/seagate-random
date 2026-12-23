@@ -3,6 +3,15 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 
+const LOOP_MSG = 'Animate through useFrameLoop (src/fx/useFrameLoop.ts) so speed never depends on the refresh rate.';
+const LOOP_APIS = ['requestAnimationFrame', 'setInterval'];
+const DIALOGS = ['alert', 'confirm', 'prompt'];
+const DIALOG_MSG = 'Use the in-app Modal instead.';
+const windowProps = ['window', 'globalThis'].flatMap((object) => [
+  ...DIALOGS.map((property) => ({ object, property, message: DIALOG_MSG })),
+  ...LOOP_APIS.map((property) => ({ object, property, message: LOOP_MSG })),
+]);
+
 export default tseslint.config(
   { ignores: ['dist', 'node_modules', 'coverage'] },
   {
@@ -14,19 +23,14 @@ export default tseslint.config(
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
-      'no-restricted-globals': [
-        'error',
-        { name: 'alert', message: 'Use the in-app Modal instead.' },
-        { name: 'confirm', message: 'Use the in-app Modal instead.' },
-        { name: 'prompt', message: 'Use the in-app Modal instead.' },
-      ],
-      'no-restricted-properties': [
-        'error',
-        { object: 'window', property: 'alert', message: 'Use the in-app Modal instead.' },
-        { object: 'window', property: 'confirm', message: 'Use the in-app Modal instead.' },
-        { object: 'window', property: 'prompt', message: 'Use the in-app Modal instead.' },
-      ],
+      'no-restricted-globals': ['error', ...DIALOGS.map((name) => ({ name, message: DIALOG_MSG })), ...LOOP_APIS.map((name) => ({ name, message: LOOP_MSG }))],
+      'no-restricted-properties': ['error', ...windowProps],
     },
+  },
+  {
+    // The shared loop itself, and the refresh-rate simulator that replaces the browser's rAF.
+    files: ['src/fx/useFrameLoop.ts', 'src/debug/simulateHz.ts'],
+    rules: { 'no-restricted-globals': 'off', 'no-restricted-properties': 'off' },
   },
   {
     // Winner selection must never use Math.random — only crypto.getRandomValues.
@@ -35,9 +39,7 @@ export default tseslint.config(
       'no-restricted-properties': [
         'error',
         { object: 'Math', property: 'random', message: 'Math.random is forbidden in winner-selection code. Use secureRandomInt().' },
-        { object: 'window', property: 'alert' },
-        { object: 'window', property: 'confirm' },
-        { object: 'window', property: 'prompt' },
+        ...windowProps,
       ],
     },
   },

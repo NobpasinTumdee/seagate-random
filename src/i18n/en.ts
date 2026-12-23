@@ -485,6 +485,13 @@ export const en: typeof th = {
   'err.repo.emptyRound': 'A round needs at least one prize',
   'err.viewOnly': 'This tab is view-only',
 
+  'debug.fps': 'Real FPS: {fps}',
+  'debug.loops': 'Active loops: {count} (incl. this box)',
+  'debug.speed': 'Name stream: {speed} screens/s',
+  'debug.screen': 'Screen: {w}×{h} @{dpr}x',
+  'debug.reducedOn': 'OS reduced motion: ON',
+  'debug.reducedOff': 'OS reduced motion: off',
+  'debug.simulated': 'SIMULATED {hz} Hz',
   'sim.title': 'Fairness test (simulation)',
   'sim.desc': 'Simulates draws on the current pool with the same function used for real draws (secureRandomInt). Nothing is written to the database.',
   'sim.iterations': 'Iterations',
