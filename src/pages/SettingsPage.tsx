@@ -1,4 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { Link } from 'react-router-dom';
 import { useT } from '../i18n';
 import { useAppData } from '../state/AppData';
 import { useToast } from '../components/Toast';
@@ -78,6 +79,9 @@ export function SettingsPage() {
             <input type="checkbox" checked={st.forfeitedCanWinAgain} disabled={viewer} onChange={(e) => patch({ forfeitedCanWinAgain: e.target.checked })} />
             {t('settings.forfeitedCanWinAgain')}
           </label>
+          <div className="muted">
+            {t('settings.simulateHint')}: <Link to="/simulate">{t('nav.simulate')}</Link>
+          </div>
         </section>
 
         <section className="panel stack">

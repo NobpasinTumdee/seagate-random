@@ -33,7 +33,7 @@ Choices made where the spec was unclear. When unsure, I picked the option that i
 ## UI / environment
 
 20. **The stage lock uses Web Locks**, with a BroadcastChannel fallback. A view-only tab never resumes reveals or answers decisions (it never writes). When the owner tab closes, the viewer is promoted and then picks up an unfinished reveal.
-21. **`?debug=1` is accepted before or after the hash** (`/?debug=1#/dev/simulate` or `#/dev/simulate?debug=1`) and remembered for the session.
+21. **`?debug=1` is accepted before or after the hash** (`/?debug=1#/` or `#/?debug=1`) and stays on until the page is reloaded without it. It only shows the debug overlay (see 30).
 22. **Sounds are synthesized with Web Audio** (no external files needed). Optional file overrides come from `public/sounds/manifest.json`.
 23. **Phase 8 (presenter mode, PWA) was not implemented.** It is optional, and the core flow was prioritized and verified first.
 
@@ -46,3 +46,9 @@ Choices made where the spec was unclear. When unsure, I picked the option that i
 28. **Charge-scene style** (`settings.chargeStyle`: hdd / countdown / random, default hdd). It is visual only; when set to random, the style is chosen by the fx RNG seeded from the draw id. Older round snapshots without this field fall back to countdown.
 29. **Audio unlock never blocks the start.** `ctx.resume()` is capped at 400 ms, then retried on the next real key or pointer gesture.
 
+## Round 2: animation bug, navigation and pacing
+
+30. **Why the simulation page seemed to have no nav bar.** The route was already inside the shared layout. The real cause was the `?debug=1` gate: without the flag the nav link was hidden and the page showed only a "needs ?debug=1" message, so there was no way to reach it from the app. The gate is gone; the page is `#/simulate`, and `#/dev/simulate` redirects to it.
+31. **The racing idle screen came from the reduced-motion CSS rule**, not from the refresh rate. See `docs/BUGFIX-animation-speed.md`. Reduced motion now switches off only the shaking effects, so the show looks the same on every laptop.
+32. **Name-stream speed stays at the speed it had on a normal laptop** (0.034 screen heights per second for the fastest column). The brief gave 0.12 as an example; that is 3.5× faster than the look nobody complained about. Change `STREAM_SPEED` in `src/fx/motion.ts` to adjust it.
+33. **Hiding the tab pauses the reveal and the continuous countdown**, and they continue where they stopped. Before, the countdown could draw the next winner while nobody was looking. The stage-call timer still follows the real clock.

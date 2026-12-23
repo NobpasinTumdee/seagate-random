@@ -11,7 +11,7 @@ export const th = {
   'nav.roster': 'รายชื่อ',
   'nav.history': 'ประวัติ',
   'nav.settings': 'การตั้งค่า',
-  'nav.simulate': 'ทดสอบความยุติธรรม',
+  'nav.simulate': 'จำลองการสุ่ม',
   'nav.blocked': 'กำลังสุ่ม/ลุ้นอยู่ — เปลี่ยนหน้าไม่ได้จนกว่าจะประกาศผล',
 
   'common.cancel': 'ยกเลิก',
@@ -493,6 +493,8 @@ export const th = {
   'debug.reducedOn': 'ระบบปิดเอฟเฟกต์ภาพเคลื่อนไหว (reduced motion): เปิดอยู่',
   'debug.reducedOff': 'reduced motion: ปิด',
   'debug.simulated': 'SIMULATED {hz} Hz',
+  'history.simulateHint': '“ตรวจสอบ” ยืนยันผลทีละคน ส่วนการทดสอบว่าสุ่มยุติธรรมกับทุกคนอยู่ที่หน้า',
+  'settings.simulateHint': 'ทดสอบว่าการสุ่มยุติธรรมกับทุกคน (ไม่บันทึกอะไร)',
   'sim.title': 'ทดสอบความยุติธรรม (Simulation)',
   'sim.desc': 'สุ่มจำลองบน pool ปัจจุบันด้วยฟังก์ชันเดียวกับของจริง (secureRandomInt) — ไม่มีการเขียนลงฐานข้อมูล',
   'sim.iterations': 'จำนวนครั้ง',
@@ -508,7 +510,6 @@ export const th = {
   'sim.fail': '✗ เกินค่าวิกฤต — ลองรันใหม่ (โอกาสเกิดโดยบังเอิญ 0.1%)',
   'sim.excludedHits': 'คนที่ถูกยกเว้นถูกสุ่มได้: {count} ครั้ง',
   'sim.histogram': 'Histogram (จำนวนครั้งที่แต่ละคนถูกสุ่ม)',
-  'sim.debugOnly': 'หน้านี้เปิดได้เมื่อมี ?debug=1 ใน URL',
   'sim.top': 'ถูกสุ่มมากที่สุด 10 อันดับ',
 
   'csv.mode.single': 'สุ่มเดี่ยว',

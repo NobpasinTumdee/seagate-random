@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useT } from '../i18n';
 import { useAppData } from '../state/AppData';
 import { useToast } from '../components/Toast';
@@ -314,6 +314,9 @@ export function HistoryPage() {
                         ))}
                       </tbody>
                     </table>
+                  </div>
+                  <div className="muted" style={{ marginTop: 8 }}>
+                    {t('history.simulateHint')} <Link to="/simulate">{t('nav.simulate')}</Link>
                   </div>
                 </div>
               ) : null}

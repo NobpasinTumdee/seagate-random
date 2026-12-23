@@ -543,7 +543,7 @@ export function StagePage() {
           {menuOpen ? (
             <div className={s.menu} onClick={() => setMenuOpen(false)}>
               {isBusyPhase(phase) ? <div className="muted" style={{ padding: 8, maxWidth: 260 }}>{t('nav.blocked')}</div> : null}
-              {(['setup', 'roster', 'history', 'settings'] as const).map((p) =>
+              {(['setup', 'roster', 'history', 'settings', 'simulate'] as const).map((p) =>
                 isBusyPhase(phase) ? (
                   <span key={p} className={s.menuDisabled}>
                     {t(`nav.${p}`)}

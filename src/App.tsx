@@ -8,7 +8,7 @@ import { SetupPage } from './pages/SetupPage';
 import { RosterPage } from './pages/RosterPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { SettingsPage } from './pages/SettingsPage';
-import { DevSimulatePage } from './pages/DevSimulatePage';
+import { SimulatePage } from './pages/SimulatePage';
 import { StagePage } from './stage/StagePage';
 import { DebugOverlay } from './debug/DebugOverlay';
 import { readFlag } from './debug/flags';
@@ -40,8 +40,9 @@ export function App() {
                   <Route path="/roster" element={<RosterPage />} />
                   <Route path="/history" element={<HistoryPage />} />
                   <Route path="/settings" element={<SettingsPage />} />
-                  <Route path="/dev/simulate" element={<DevSimulatePage />} />
+                  <Route path="/simulate" element={<SimulatePage />} />
                 </Route>
+                <Route path="/dev/simulate" element={<Navigate to="/simulate" replace />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </HashRouter>

@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import { useT } from '../i18n';
 import { useAppData } from '../state/AppData';
 import { Button, Field } from '../components/Button';
 import { chiSquareCritical, chiSquareUniform, secureRandomInt } from '../core/draw/rng';
-import { isDebug } from './Shell';
 import s from './pages.module.css';
 
 interface SimResult {
@@ -16,9 +14,8 @@ interface SimResult {
 }
 
 /** Fairness simulation: same RNG as real draws, never writes to the DB. */
-export function DevSimulatePage() {
+export function SimulatePage() {
   const { t, num } = useT();
-  const loc = useLocation();
   const { eligible, data } = useAppData();
   const [iterations, setIterations] = useState(100_000);
   const [progress, setProgress] = useState<number | null>(null);
@@ -26,12 +23,12 @@ export function DevSimulatePage() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const cancel = useRef(false);
 
-  useEffect(() => {
-    if (isDebug(loc.search)) sessionStorage.setItem('luckydraw.debug', '1');
-    return () => {
+  useEffect(
+    () => () => {
       cancel.current = true;
-    };
-  }, [loc.search]);
+    },
+    [],
+  );
 
   useEffect(() => {
     const c = canvas.current;
@@ -57,8 +54,6 @@ export function DevSimulatePage() {
     ctx.lineTo(w, ey);
     ctx.stroke();
   }, [res]);
-
-  if (!isDebug(loc.search)) return <div className="panel muted">{t('sim.debugOnly')}</div>;
 
   const run = () => {
     const n = eligible.length;

@@ -10,7 +10,7 @@ export const en: typeof th = {
   'nav.roster': 'Roster',
   'nav.history': 'History',
   'nav.settings': 'Settings',
-  'nav.simulate': 'Fairness test',
+  'nav.simulate': 'Simulation',
   'nav.blocked': 'A draw is in progress — you can leave the stage once the result is shown',
 
   'common.cancel': 'Cancel',
@@ -492,6 +492,8 @@ export const en: typeof th = {
   'debug.reducedOn': 'OS reduced motion: ON',
   'debug.reducedOff': 'OS reduced motion: off',
   'debug.simulated': 'SIMULATED {hz} Hz',
+  'history.simulateHint': '“Verify” checks one result. To test that the draw is fair to everyone, open',
+  'settings.simulateHint': 'Test that the draw is fair to everyone (saves nothing)',
   'sim.title': 'Fairness test (simulation)',
   'sim.desc': 'Simulates draws on the current pool with the same function used for real draws (secureRandomInt). Nothing is written to the database.',
   'sim.iterations': 'Iterations',
@@ -507,7 +509,6 @@ export const en: typeof th = {
   'sim.fail': '✗ Above the critical value — run again (0.1% chance by luck)',
   'sim.excludedHits': 'Excluded people drawn: {count} times',
   'sim.histogram': 'Histogram (times each person was drawn)',
-  'sim.debugOnly': 'This page requires ?debug=1 in the URL',
   'sim.top': 'Top 10 most drawn',
 
   'csv.mode.single': 'Single',
