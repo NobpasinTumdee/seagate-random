@@ -27,7 +27,7 @@ Choices made where the spec was unclear. When unsure, I picked the option that i
 15. **The reveal plan is a pure function seeded from the draw id** (mulberry32, visual only). A resumed reveal replays exactly the same scenes. `Math.random` is allowed for purely visual noise outside `src/core/draw/` (enforced by ESLint).
 16. **Adaptive GID reveal** stops revealing digits once candidates would drop below `min(3, pool)`, and always keeps at least one digit for the final.
 17. **Climax fallback chain** grid → finalists → reel → decode, depending on how many candidates remain.
-18. **Presets come from `round.settingsSnapshot`.** Flow and effect quality come from the current settings (they can be changed live without affecting fairness).
+18. **Everything about pacing comes from the round itself**: `round.pacing` and `round.settingsSnapshot` (stage timings, batch flow, delay). Only effect quality follows the current settings, so it can be lowered live on a slow machine. *(Changed in round 2: batch flow used to follow the current settings.)*
 19. **In single ask mode, the corner question appears after the final animation finishes**, so the big reveal moment is never covered.
 
 ## UI / environment
@@ -41,7 +41,7 @@ Choices made where the spec was unclear. When unsure, I picked the option that i
 
 24. **Choosing the reveal preset.** The custom preset is used only by a mode whose preset is set to "กำหนดเอง" (custom). The custom-preset section in Settings now has "ใช้ preset นี้กับ" (use for single / batch) checkboxes, and the Prepare dialog has "ฉากลุ้นรอบนี้" (this round's reveal), which overrides the preset for that round only. It is stored in `round.settingsSnapshot`, so a resumed reveal uses the same preset.
 25. **Auto-shuffle disables manual order.** While "สลับลำดับคำใบ้อัตโนมัติ" is on, the arrow buttons are disabled and a hint is shown, because a shuffle overrides any order you set.
-26. **Dramatic batch ranks use custom too.** When the batch preset is custom, the top (dramatic) ranks use the custom preset instead of epic.
+26. *(Replaced by pacing rules, see 34.)* **Dramatic batch ranks use custom too.** When the batch preset is custom, the top (dramatic) ranks use the custom preset instead of epic.
 27. **One team left → no spin.** When only one team remains among the candidates, the team step shows the name directly (`display: 'single'`, 3.2 s).
 28. **Charge-scene style** (`settings.chargeStyle`: hdd / countdown / random, default hdd). It is visual only; when set to random, the style is chosen by the fx RNG seeded from the draw id. Older round snapshots without this field fall back to countdown.
 29. **Audio unlock never blocks the start.** `ctx.resume()` is capped at 400 ms, then retried on the next real key or pointer gesture.
@@ -52,3 +52,12 @@ Choices made where the spec was unclear. When unsure, I picked the option that i
 31. **The racing idle screen came from the reduced-motion CSS rule**, not from the refresh rate. See `docs/BUGFIX-animation-speed.md`. Reduced motion now switches off only the shaking effects, so the show looks the same on every laptop.
 32. **Name-stream speed stays at the speed it had on a normal laptop** (0.034 screen heights per second for the fastest column). The brief gave 0.12 as an example; that is 3.5× faster than the look nobody complained about. Change `STREAM_SPEED` in `src/fx/motion.ts` to adjust it.
 33. **Hiding the tab pauses the reveal and the continuous countdown**, and they continue where they stopped. Before, the countdown could draw the next winner while nobody was looking. The stage-call timer still follows the real clock.
+34. **Old settings convert to rules that play exactly as before.** Where the brief's formula and the old behaviour differ, the old behaviour wins: with batch preset "custom", the top ranks also stay custom (see 26). The old fields stay in the stored data, are no longer editable, and are ignored once the new ones exist.
+35. **No IndexedDB version bump.** The new fields are filled in when data is loaded (`normalizeSettings`, `normalizeRound`), so nothing stored is rewritten and old backups restore unchanged.
+36. **Pacing can never stop a draw.** The Prepare dialog blocks incomplete or overlapping rules, but `createRound` also repairs them (`ensurePacing`: first matching rule wins, gaps play quick), because pacing is only presentation.
+37. **New events start with the Graduated template**, so rank 1 waits for Space at every stage. Existing events keep their converted settings.
+38. **One table of durations** (`src/core/reveal/timing.ts`). Stages whose content varies (number of GID digits, grid waves, fake-out, one team left, countdown instead of disk, grand final) add a fixed amount from the same file. Scenes are written for speed 1 and their clock runs at the stage speed, so picture, text and tick sounds cannot drift apart. CSS animations inside a scene get the same playback rate.
+39. **The custom preset keeps its own speed slider**, multiplied on top of stage and rank speed; the result is limited to 0.25–4×.
+40. **Preview plays one stage and ends**, following that stage's Auto / Space / hold setting. It uses the plain variant of each stage, so its length matches the time shown in the table (GID can differ with the number of digits). It has no access to the database. A roster too small for a stage is replaced by made-up people.
+41. **The Space hint is in the top-right corner**, because the prize rail covers the bottom.
+42. **"Draw again, same prize" reuses the pacing** of the round just played.

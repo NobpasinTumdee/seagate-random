@@ -48,6 +48,14 @@ Every phase passes `npm run typecheck && npm run lint && npm test && npm run bui
 - [x] Fixed: splash could hang when audio could not resume; hex lines were invisible (opacity animation)
 - [x] Tests added: custom order, disabled stages, single team, charge style, per-round preset snapshot
 
+## Round 2: animation bug, navigation and pacing ✅
+- [x] Racing idle screen: cause found, reproduced and fixed (`docs/BUGFIX-animation-speed.md`); needs a final look on the affected laptop
+- [x] One shared frame loop, enforced by ESLint; `?debug=1` overlay; `?simulateHz=30..240`
+- [x] Simulation page in the nav bar, host menu, History and Settings; no debug flag needed
+- [x] Settings → Animation: speed, Auto / Space and hold per stage, with Preview; defaults for new rounds
+- [x] Pacing by prize rank in the Prepare dialog: templates, per-rank badges, fill remaining, time estimate, validation
+- [x] Rounds keep their own pacing through refreshes and settings changes; old settings, rounds and backups convert on load
+
 ## Phase 8 — Optional ⏸
 - [ ] Presenter mode (`#/control` + `#/display`)
 - [ ] PWA

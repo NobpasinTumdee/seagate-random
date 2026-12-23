@@ -48,6 +48,11 @@ button:focus-visible {
   outline: none;
 }
 
+input[type='range'],
+input[type='checkbox'] {
+  accent-color: var(--green-neon);
+}
+
 select option {
   background: var(--bg-elev);
 }

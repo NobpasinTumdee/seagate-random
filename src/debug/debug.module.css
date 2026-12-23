@@ -1,6 +1,6 @@
 .overlay {
   position: fixed;
-  right: 8px;
+  left: 55%;
   top: 8px;
   z-index: 5000;
   padding: 8px 12px;

@@ -19,8 +19,8 @@ export function buildPreviewPlan(stage: StageKind, roster: readonly Employee[], 
       pool,
       {
         preset: 'custom', // same durations as standard, any stage allowed
-        custom: { stages: clue ? [{ id: clue, enabled: true }] : [], autoShuffle: false, climax, fakeOut: true, speed: 1 },
-        grand: true,
+        custom: { stages: clue ? [{ id: clue, enabled: true }] : [], autoShuffle: false, climax, fakeOut: false, speed: 1 },
+        grand: false, // the plain variants match the times shown in the table
         chargeStyle: settings.chargeStyle,
         timing: (k) => settings.stageTimings[k],
       },

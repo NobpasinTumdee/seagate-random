@@ -303,7 +303,8 @@
 .manualNext {
   position: absolute;
   right: 28px;
-  bottom: 90px;
+  /* Top corner: the bottom one is taken by the prize rail. */
+  top: 64px;
   z-index: 30;
   font-size: 34px;
   color: var(--green-neon);

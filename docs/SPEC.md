@@ -118,11 +118,11 @@ export interface EventSettings {
   eventTitle: string;                 // ค่าเริ่มต้น "Seagate Team Building 2027 · Golden Lucky Draw"
   repeatPolicy: RepeatPolicy;         // ค่าเริ่มต้น 'ask'
   forfeitedCanWinAgain: boolean;      // ค่าเริ่มต้น false
-  singlePreset: RevealPresetId;       // ค่าเริ่มต้น 'epic'
-  batchPreset: RevealPresetId;        // ค่าเริ่มต้น 'quick'
-  dramaticTopRanks: number;           // ค่าเริ่มต้น 3 — อันดับ 1..N ของชุดใช้ preset 'epic'
+  stageTimings: StageTimingMap;       // รอบ 2: ความเร็ว / auto|space / hold ของแต่ละฉาก (ดูหัวข้อ 25)
+  defaultBatchPacing: PacingRule[];   // รอบ 2: กฎจังหวะเริ่มต้นของรอบแบบชุด
+  defaultSinglePacing: PacingStyle;   // รอบ 2: จังหวะเริ่มต้นของสุ่มเดี่ยว
+  // singlePreset, batchPreset, dramaticTopRanks, advanceMode: เลิกใช้แล้ว เก็บไว้แปลงข้อมูลเก่าเท่านั้น
   customReveal: CustomRevealConfig;
-  advanceMode: 'auto' | 'manual';     // ในแต่ละคน ฉากลุ้นไหลเอง หรือกดทีละขั้น
   batchFlow: 'step' | 'continuous';   // จบหนึ่งคนแล้วรอกด หรือไหลต่อทั้งชุด
   continuousDelaySec: number;         // ค่าเริ่มต้น 6
   stageCallTimerSec: number;          // ค่าเริ่มต้น 30
@@ -321,7 +321,7 @@ export function secureRandomInt(maxExclusive: number): number {
 **Flow:**
 - `batchFlow = 'step'`: จบหนึ่งคนแล้วค้างผลไว้ รอ host กด "ถัดไป"
 - `batchFlow = 'continuous'`: กดครั้งเดียวแล้วไหลจนจบชุด ค้างผลแต่ละคน `continuousDelaySec` วินาทีพร้อมวงนับถอยหลัง กด P เพื่อหยุดชั่วคราวหรือเล่นต่อได้
-- อันดับ ≤ `dramaticTopRanks` ใช้ preset `epic` ส่วนที่เหลือใช้ `batchPreset`
+- *(แก้ในรอบ 2)* preset ความเร็ว และการเดินฉากของแต่ละอันดับมาจาก `round.pacing` (ดูหัวข้อ 25)
 - ระหว่างเล่นชุด ให้มีแถบ **Prize Rail** ด้านล่างจอแสดงทุก slot: ช่องที่ประกาศแล้วโชว์ชื่อ ส่วนช่องที่ยังไม่ประกาศโชว์รางวัลและ "?" เรืองแสง พร้อมข้อความ "รางวัลที่ 7 จาก 10"
 - มี Round ที่ `in_progress` ได้ทีละรอบเท่านั้น ถ้าจะเริ่มรอบใหม่ต้องเล่นให้จบหรือ "ยกเลิกรอบ" ก่อน
 
@@ -377,8 +377,9 @@ export function secureRandomInt(maxExclusive: number): number {
 6. ตัวหลอกทุกตัวต้องมาจาก candidates ที่ตรงกับเบาะแสที่เปิดไปแล้ว ภาพบนจอจะได้ไม่ขัดกับ Evidence Board
 
 ### 12.4 การควบคุมจังหวะ
-- `advanceMode = 'auto'`: ฉากไหลต่อกันเองตามเวลา
-- `advanceMode = 'manual'`: จบแต่ละฉากแล้วหยุดรอ host กด ถัดไป (ให้พิธีกรพูดเร้าอารมณ์ได้) โดยมีไอคอน ▶ เล็กๆ กระพริบที่มุมจอ
+- *(แก้ในรอบ 2)* ตั้งแยกได้ทีละฉากและทีละอันดับ (ดูหัวข้อ 25)
+- `auto`: ฉากไหลต่อกันเองตามเวลา หลังค้างไว้ `holdAfterMs`
+- `space`: จบแต่ละฉากแล้วหยุดรอ host กด ถัดไป (ให้พิธีกรพูดเร้าอารมณ์ได้) โดยมีไอคอน ▶ เล็กๆ กระพริบที่มุมจอ
 - กด **S** เพื่อข้ามไปฉาก final ได้ทันที (ปลอดภัยเพราะผลถูกบันทึกไว้แล้ว)
 - timeline ต้องเป็นแบบ time-based ที่ยกเลิกได้ (ใช้ AbortController หรือ token) ทุก timer และ rAF ต้องถูก clear เมื่อ unmount หรือเมื่อข้ามฉาก เพื่อไม่ให้เกิดแอนิเมชันซ้อนหรือผลประกาศเบิ้ล และเมื่อสลับแท็บกลับมาก็ต้องไม่พัง
 
@@ -460,7 +461,7 @@ export function secureRandomInt(maxExclusive: number): number {
 - `#/roster` — ตารางพนักงาน ค้นหาได้ กรองตามทีม/Level มี badge สถานะ (มีสิทธิ์ / ยกเว้น / ได้รางวัลแล้ว / สละสิทธิ์) จำนวนคนต่อทีม และปุ่มยกเว้นรายคน
 - `#/history` — ตามหัวข้อ 15
 - `#/settings` — EventSettings ทั้งหมด, เสียง, คุณภาพเอฟเฟค, backup/restore
-- `#/dev/simulate` — แสดงเฉพาะเมื่อมี `?debug=1` (ดูหัวข้อ 21)
+- `#/simulate` — จำลองการสุ่ม อยู่ในเมนูหลัก (ดูหัวข้อ 21) ส่วน `#/dev/simulate` เดิม redirect มาที่นี่
 
 **Stage — สถานะต่างๆ:**
 - **Splash ตอนเปิดแอป:** "คลิกหรือกด Enter เพื่อเริ่ม" เพื่อปลดล็อก AudioContext (นโยบาย autoplay ของ browser) และเสนอให้เข้า fullscreen
@@ -559,7 +560,7 @@ export function secureRandomInt(maxExclusive: number): number {
 ## 21. โหมดซ้อม (Rehearsal) และหน้าทดสอบความยุติธรรม
 
 - **โหมดซ้อม:** เปิดจาก Setup แล้วระบบสร้างหรือใช้ event แยกที่ `isRehearsal = true` โดยใช้ roster และ exclusions ชุดเดียวกับงานจริง ทุก draw จะมี `isRehearsal = true` และไม่กระทบสิทธิ์หรือประวัติของงานจริง บนจอมี badge "โหมดซ้อม / REHEARSAL" สีส้มตลอด และตอนปิดโหมดซ้อมต้องยืนยันก่อน
-- **`#/dev/simulate?debug=1`:** รันการสุ่มจำลอง 100,000 ครั้งบน pool ปัจจุบันด้วยฟังก์ชันเดียวกับของจริง แสดง histogram, ค่า min/max/คาดหวัง และ chi-square ช่วยยืนยันกับผู้จัดงานว่าสุ่มยุติธรรม **ห้ามเขียนอะไรลง DB**
+- **`#/simulate`:** รันการสุ่มจำลอง 100,000 ครั้งบน pool ปัจจุบันด้วยฟังก์ชันเดียวกับของจริง แสดง histogram, ค่า min/max/คาดหวัง และ chi-square ช่วยยืนยันกับผู้จัดงานว่าสุ่มยุติธรรม **ห้ามเขียนอะไรลง DB**
 
 ---
 
@@ -621,3 +622,16 @@ export function secureRandomInt(maxExclusive: number): number {
 - [ ] ชื่อหรือทีมที่ยาวมากไม่ล้นกรอบ, ลื่นที่ 1080p และโหมด low ลื่นบนเครื่องสเปกต่ำ
 - [ ] `npm run typecheck && npm run lint && npm test && npm run build` ผ่านทั้งหมด
 - [ ] grep แล้วไม่พบ `Math.random` ใน `src/core/draw/`
+
+---
+
+## 25. รอบ 2 — จังหวะแอนิเมชัน (เพิ่มภายหลัง)
+
+- **แอนิเมชันทั้งหมดอิงเวลาจริง** ผ่าน `src/fx/useFrameLoop.ts` เท่านั้น (ESLint ห้ามใช้ `requestAnimationFrame` / `setInterval` ที่อื่น) ความเร็วคิดเป็นสัดส่วนของความสูงจอต่อวินาที
+- **ต่อฉาก** (การตั้งค่า → แอนิเมชัน): ความเร็ว 0.25–3×, `auto` หรือ `space`, ค้างก่อนฉากถัดไป 0–5 วินาที และปุ่มดูตัวอย่างที่ไม่เขียน DB
+- **ต่ออันดับ** (หน้าเตรียมรอบ): `PacingRule { fromRank, toRank, preset, speedMultiplier, advance }` ต้องครอบคลุมทุกอันดับพอดี ไม่ขาดไม่ซ้อน มีแม่แบบ ไล่ระดับ / เร็วทั้งหมด / จัดเต็มทั้งหมด
+- ความเร็วจริง = ความเร็วของฉาก × ตัวคูณของอันดับ (จำกัด 0.25–4×) และเวลาของทุกฉากมาจาก `getStageDurationMs` ใน `src/core/reveal/timing.ts`
+- `round.pacing` บันทึกตอนสร้างรอบ การแก้การตั้งค่าระหว่างรอบหรือรีเฟรชไม่มีผลกับรอบนั้น
+- ฉากที่เป็น `space` หยุดรอ Space / Enter / PageDown / → แม้อยู่ในโหมดไหลต่อเนื่อง ส่วนปุ่ม S ข้ามไปฉากสุดท้ายได้เสมอ
+- ฉาก `final` ตั้งได้เฉพาะความเร็ว คนถัดไปเริ่มเมื่อไรขึ้นกับ `batchFlow`
+- เครื่องมือตรวจสอบ: `?debug=1` (FPS, จำนวนลูป, ความเร็วรายชื่อ, reduced motion) และ `?simulateHz=30..240`
