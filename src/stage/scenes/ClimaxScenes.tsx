@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import type { Employee } from '../../core/types';
 import type { ClimaxPlan } from '../../core/reveal/revealPlan';
+import { FINALISTS_T, GRID_T, REEL_T } from '../../core/reveal/timing';
 import { audio } from '../../audio/AudioEngine';
 import { useT } from '../../i18n';
 import { FitText } from '../../components/FitText';
@@ -62,10 +63,10 @@ function ReelClimax({ plan, winner, durationMs, onReveal, onFrame }: Sub<{ plan:
   const winIdx = (reps - 1) * names.length + names.findIndex((n) => n.GID === winner.GID);
   const fakeIdx = plan.fakeOut ? (reps - 2) * names.length + names.findIndex((n) => n.GID === plan.fakeOut!.GID) : -1;
   const fake = fakeIdx >= 0;
-  const spinMs = fake ? durationMs - 4000 : durationMs - 1200;
-  const holdEnd = spinMs + 800;
-  const glitchEnd = holdEnd + 600;
-  const slideEnd = glitchEnd + 1400;
+  const spinMs = durationMs - REEL_T.landHold - (fake ? REEL_T.fakeHold + REEL_T.glitch + REEL_T.slide : 0);
+  const holdEnd = spinMs + REEL_T.fakeHold;
+  const glitchEnd = holdEnd + REEL_T.glitch;
+  const slideEnd = glitchEnd + REEL_T.slide;
   const landAt = fake ? slideEnd : spinMs;
 
   const lastIdx = useRef(-1);
@@ -86,7 +87,7 @@ function ReelClimax({ plan, winner, durationMs, onReveal, onFrame }: Sub<{ plan:
     if (!fake) return winIdx * easeOutCubic(e / spinMs);
     if (e < spinMs) return fakeIdx * easeOutCubic(e / spinMs);
     if (e < glitchEnd) return fakeIdx;
-    return fakeIdx + (winIdx - fakeIdx) * easeInOutCubic((e - glitchEnd) / 1400);
+    return fakeIdx + (winIdx - fakeIdx) * easeInOutCubic((e - glitchEnd) / REEL_T.slide);
   };
   const ms = useSceneClock(cues, (e) => {
     onFrame(e);
@@ -135,8 +136,8 @@ function ReelClimax({ plan, winner, durationMs, onReveal, onFrame }: Sub<{ plan:
 
 function GridClimax({ plan, winner, onReveal, onFrame }: Sub<{ plan: Extract<ClimaxPlan, { type: 'grid' }> }>) {
   const { t } = useT();
-  const waveAt = (w: number) => 2200 + w * 1400;
-  const end = waveAt(plan.waves.length - 1) + 400;
+  const waveAt = (w: number) => GRID_T.first + w * GRID_T.wave;
+  const end = waveAt(plan.waves.length - 1) + GRID_T.end;
   const deadAt = useMemo(() => {
     const m = new Map<string, number>();
     plan.waves.forEach((w, i) => w.forEach((g) => m.set(g, i)));
@@ -185,8 +186,8 @@ function GridClimax({ plan, winner, onReveal, onFrame }: Sub<{ plan: Extract<Cli
 
 function FinalistsClimax({ plan, winner, onReveal, onFrame }: Sub<{ plan: Extract<ClimaxPlan, { type: 'finalists' }> }>) {
   const { t } = useT();
-  const flipAt = (i: number) => 2000 + i * 2300;
-  const end = flipAt(plan.decoyOrder.length - 1) + 1400;
+  const flipAt = (i: number) => FINALISTS_T.first + i * FINALISTS_T.step;
+  const end = flipAt(plan.decoyOrder.length - 1) + FINALISTS_T.tail;
   const revealed = useRef(false);
   const cues = useMemo<Cue[]>(
     () => [

@@ -5,6 +5,7 @@ import type {
   EventSettings,
   ExclusionRecord,
   LuckyEvent,
+  PacingRule,
   PrizePreset,
   PrizeSlot,
   RepeatPolicy,
@@ -13,7 +14,8 @@ import type {
   RosterRecord,
   Round,
 } from '../core/types';
-import { defaultSettings, normalizeSettings } from '../core/types';
+import { defaultSettings, normalizeRound, normalizeSettings, roundPacing } from '../core/types';
+import { ensurePacing } from '../core/reveal/pacing';
 import { getEligiblePool } from '../core/draw/eligibility';
 import { isRoundComplete } from '../core/round/roundEngine';
 import { STORE_NAMES, type BackupFile, type BackupStores } from '../core/export/backup';
@@ -189,7 +191,7 @@ export async function getExclusions(db: DB, eventId: string): Promise<ExclusionR
 // ---------- rounds & draws ----------
 
 export async function listRounds(db: DB, eventId: string): Promise<Round[]> {
-  return (await db.getAllFromIndex('rounds', 'eventId', eventId)).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+  return (await db.getAllFromIndex('rounds', 'eventId', eventId)).map(normalizeRound).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
 }
 
 export async function listDraws(db: DB, eventId: string): Promise<DrawRecord[]> {
@@ -217,7 +219,7 @@ export async function loadEventData(db: DB, event: LuckyEvent): Promise<EventDat
   await tx.done;
   rounds.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   draws.sort((a, b) => a.drawnAt.localeCompare(b.drawnAt));
-  return { event, roster: rosterRecord?.employees ?? [], rosterRecord, exclusions: excl?.gids ?? [], rounds, draws };
+  return { event, roster: rosterRecord?.employees ?? [], rosterRecord, exclusions: excl?.gids ?? [], rounds: rounds.map(normalizeRound), draws };
 }
 
 export interface NewRoundInput {
@@ -226,7 +228,9 @@ export interface NewRoundInput {
   slots: PrizeSlot[];
   revealSequence: number[];
   equalPrize: boolean;
-  /** Reveal preset chosen in the Prepare dialog; overrides the mode's default for this round only. */
+  /** Pacing by rank chosen in the Prepare dialog (default: the event's starting rules). */
+  pacing?: PacingRule[];
+  /** Shorthand: play the whole round with this preset instead of the event's default. */
   revealPreset?: RevealPresetId;
 }
 
@@ -256,6 +260,10 @@ export async function createRound(db: DB, eventId: string, input: NewRoundInput)
     abortTx(tx);
     throw new RepoError('notEnoughEligible', `${input.slots.length}>${eligible.length}`);
   }
+  const settingsSnapshot = input.revealPreset
+    ? { ...settings, ...(input.mode === 'single' ? { singlePreset: input.revealPreset } : { batchPreset: input.revealPreset }) }
+    : settings;
+  const rules = input.pacing ?? (input.revealPreset ? [{ fromRank: 1, toRank: null, preset: input.revealPreset, speedMultiplier: 1, advance: 'inherit' as const }] : roundPacing(input.mode, settings));
   const round: Round = {
     id: newId(),
     eventId,
@@ -264,9 +272,8 @@ export async function createRound(db: DB, eventId: string, input: NewRoundInput)
     slots: input.slots,
     revealSequence: input.revealSequence,
     equalPrize: input.equalPrize,
-    settingsSnapshot: input.revealPreset
-      ? { ...settings, ...(input.mode === 'single' ? { singlePreset: input.revealPreset } : { batchPreset: input.revealPreset }) }
-      : settings,
+    settingsSnapshot,
+    pacing: ensurePacing(rules, input.slots.length),
     status: 'in_progress',
     createdAt: nowIso(),
   };

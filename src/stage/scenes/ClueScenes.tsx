@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { Employee } from '../../core/types';
 import type { TeamSegment } from '../../core/reveal/revealPlan';
+import { GID_T } from '../../core/reveal/timing';
 import { audio } from '../../audio/AudioEngine';
 import { useT } from '../../i18n';
 import { FitText } from '../../components/FitText';
@@ -265,10 +266,9 @@ export function GidScene({ winner, positions, revealedBefore, onReveal }: { winn
   const { t } = useT();
   const digits = winner.GID.split('');
   const n = positions.length;
-  const base = 900;
-  const lockTimes = positions.map((_, j) => (j < n - 1 ? base + j * 1100 : base + (n - 1) * 1100 + 1500));
+  const lockTimes = positions.map((_, j) => GID_T.lead + j * GID_T.digit + (j === n - 1 ? GID_T.slow : 0));
   const lastLock = lockTimes[n - 1]!;
-  const slowStart = lastLock - 1500;
+  const slowStart = lastLock - GID_T.slow;
   const [flash, setFlash] = useState(0);
   const revealed = useRef(false);
   const cues = useMemo<Cue[]>(() => {
@@ -279,7 +279,7 @@ export function GidScene({ winner, positions, revealedBefore, onReveal }: { winn
         setFlash((f) => f + 1);
       },
     }));
-    list.push({ at: slowStart, fn: () => audio.play('drumroll', { duration: 1.45 }) });
+    list.push({ at: slowStart, fn: () => audio.play('drumroll', { duration: (GID_T.slow - 50) / 1000 }) });
     list.push({ at: 0, fn: () => audio.play('whoosh', { gain: 0.5 }) });
     return list;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -311,7 +311,7 @@ export function GidScene({ winner, positions, revealedBefore, onReveal }: { winn
               cls = `${s.gidLocked} ${s.gidJustLocked}`;
             } else if (isLast && ms >= slowStart) {
               // slow-mo: the interval between number changes grows; overshoot by one, then settle
-              const k = (ms - slowStart) / 1500;
+              const k = (ms - slowStart) / GID_T.slow;
               if (k > 0.83) shown = String((Number(d) + 1) % 10);
               else {
                 const steps = Math.floor(12 * (1 - Math.pow(1 - k / 0.83, 2)));

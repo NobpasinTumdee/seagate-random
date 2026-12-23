@@ -11,7 +11,9 @@ import { initialStageState, isBusyPhase, stageReducer, type StageEvent, type Sta
 import { drawNext } from '../core/draw/drawService';
 import { cancelRound, changeRepeatPolicy, confirmDraw, createRound, forfeitDraw, RepoError, reopenRound, setDecisions, type NewRoundInput } from '../db/repo';
 import { getBlockingPendingDraws, getNextRank, getSlot, isRoundComplete } from '../core/round/roundEngine';
-import { buildRevealPlan, presetForSlot } from '../core/reveal/revealPlan';
+import { buildRevealPlan } from '../core/reveal/revealPlan';
+import { resolveStageTiming, ruleForRank } from '../core/reveal/timing';
+import { createPressGuard } from '../core/reveal/playerMachine';
 import { mulberry32, seedFromString } from '../core/reveal/fxRng';
 import type { DrawRecord, EligibilityDecision, Employee } from '../core/types';
 import { audio } from '../audio/AudioEngine';
@@ -60,7 +62,7 @@ export function StagePage() {
   const [finalDone, setFinalDone] = useState(false);
   const [drawCache, setDrawCache] = useState<DrawRecord | null>(null);
   const player = useRef<RevealController>(null);
-  const lastMain = useRef(0);
+  const pressGuard = useRef(createPressGuard());
 
   const phase = state.phase;
   const viewer = lock !== 'owner';
@@ -229,9 +231,7 @@ export function StagePage() {
   };
 
   const mainAction = () => {
-    const now = performance.now();
-    if (now - lastMain.current < 400) return; // debounce "next"
-    lastMain.current = now;
+    if (!pressGuard.current(false, performance.now())) return; // debounce "next"
     const p = stateRef.current.phase;
     if (p === 'idle') openPrepare();
     else if (p === 'ready' && stateRef.current.roundId) void doDraw(stateRef.current.roundId);
@@ -280,7 +280,7 @@ export function StagePage() {
     if (!round || !currentDraw) return;
     if (blockingPending.length || singlePending) return setShowPending(true);
     send({ type: 'RESET' });
-    const id = await startRoundAndDraw({ mode: 'single', title: round.title, slots: [{ rank: 1, prize: currentDraw.prize }], revealSequence: [1], equalPrize: true });
+    const id = await startRoundAndDraw({ mode: 'single', title: round.title, slots: [{ rank: 1, prize: currentDraw.prize }], revealSequence: [1], equalPrize: true, pacing: round.pacing });
     if (id) await doDraw(id);
   };
 
@@ -357,8 +357,20 @@ export function StagePage() {
     if (!currentDraw || !planRound) return null;
     const pool = currentDraw.poolGids.map((g) => (g === currentDraw.winner.GID ? currentDraw.winner : rosterMap.get(g))).filter((e): e is Employee => !!e);
     const snap = planRound.settingsSnapshot;
-    const { preset, grand } = presetForSlot(planRound.mode, currentDraw.rank, snap);
-    return buildRevealPlan(currentDraw.winner, pool, { preset, custom: snap.customReveal, grand, chargeStyle: snap.chargeStyle ?? 'countdown' }, mulberry32(seedFromString(currentDraw.id)));
+    // Everything about pacing comes from the round itself, so a settings change or a refresh cannot alter it.
+    const { rank } = currentDraw;
+    return buildRevealPlan(
+      currentDraw.winner,
+      pool,
+      {
+        preset: ruleForRank(planRound.pacing, rank)?.preset ?? 'quick',
+        custom: snap.customReveal,
+        grand: planRound.mode === 'single' || rank === 1,
+        chargeStyle: snap.chargeStyle,
+        timing: (stage) => resolveStageTiming(stage, rank, planRound, snap),
+      },
+      mulberry32(seedFromString(currentDraw.id)),
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentDraw?.id, planRound?.id]);
 
@@ -388,7 +400,7 @@ export function StagePage() {
 
   const showRail = round?.mode === 'batch' && (phase === 'ready' || phase === 'drawing' || phase === 'revealing' || phase === 'revealed');
   const readySlot = round && nextRank !== null ? getSlot(round, nextRank) : undefined;
-  const continuous = round?.mode === 'batch' && settings.batchFlow === 'continuous';
+  const continuous = round?.mode === 'batch' && round.settingsSnapshot.batchFlow === 'continuous';
   const showHost = !hostHidden && !mouseIdle;
 
   let body: React.ReactNode;
@@ -403,11 +415,10 @@ export function StagePage() {
         prize={currentDraw.prize}
         winner={currentDraw.winner}
         quality={quality}
-        advanceMode={settings.advanceMode}
         startAtFinal={state.skipToFinal}
         rankLabel={slotLabel(planRound, currentDraw.rank, t)}
         onFinal={() => void onFinal()}
-        onFinalDone={() => setFinalDone(true)}
+        onEnd={() => setFinalDone(true)}
       />
     );
   } else if (phase === 'summary' && round) {
@@ -457,8 +468,8 @@ export function StagePage() {
 
       {showRail && round ? <PrizeRail round={round} draws={data.draws} currentRank={phase === 'ready' ? nextRank : (currentDraw?.rank ?? null)} /> : null}
 
-      {continuous && phase === 'revealed' && finalDone ? (
-        <ContinuousCountdown key={currentDraw?.id} seconds={settings.continuousDelaySec} paused={paused || isModalOpen()} onDone={() => void nextPerson()} />
+      {continuous && round && phase === 'revealed' && finalDone ? (
+        <ContinuousCountdown key={currentDraw?.id} seconds={round.settingsSnapshot.continuousDelaySec} paused={paused || isModalOpen()} onDone={() => void nextPerson()} />
       ) : null}
 
       {/* host bar */}

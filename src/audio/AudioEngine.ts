@@ -33,6 +33,7 @@ class AudioEngine {
   private files = new Map<SoundName, AudioBuffer>();
   private ambientNodes: { stop: () => void } | null = null;
   private heartbeatTimer: number | null = null;
+  private rate = 1;
   private listeners = new Set<() => void>();
   volume: number;
   muted: boolean;
@@ -182,6 +183,11 @@ class AudioEngine {
     return o;
   }
 
+  /** Speed of the stage being played: sounds with a length (riser, drumroll) and the heartbeat follow it. */
+  setRate(rate: number) {
+    this.rate = rate;
+  }
+
   play(name: SoundName, opts: PlayOpts = {}) {
     const r = this.ready();
     if (!r) return;
@@ -193,6 +199,7 @@ class AudioEngine {
     if (file) {
       const src = ctx.createBufferSource();
       src.buffer = file;
+      if (name === 'riser' || name === 'drumroll') src.playbackRate.value = this.rate;
       const g = ctx.createGain();
       g.gain.value = g0;
       src.connect(g).connect(out);
@@ -221,7 +228,7 @@ class AudioEngine {
         break;
       }
       case 'riser': {
-        const d = opts.duration ?? 3;
+        const d = (opts.duration ?? 3) / this.rate;
         const g = ctx.createGain();
         g.gain.setValueAtTime(0.0001, t);
         g.gain.exponentialRampToValueAtTime(0.28 * g0, t + d);
@@ -256,7 +263,7 @@ class AudioEngine {
         break;
       }
       case 'drumroll': {
-        const d = opts.duration ?? 2;
+        const d = (opts.duration ?? 2) / this.rate;
         const count = Math.floor(d * 28);
         for (let i = 0; i < count; i++) {
           const at = t + (i / count) * d;
@@ -362,7 +369,7 @@ class AudioEngine {
     let current = bpm;
     const loop = () => {
       this.play('heartbeat');
-      this.heartbeatTimer = window.setTimeout(loop, 60000 / current);
+      this.heartbeatTimer = window.setTimeout(loop, 60000 / (current * this.rate));
     };
     loop();
     return (b: number) => {

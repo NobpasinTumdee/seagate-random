@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Prize, PrizePreset, PrizeSlot, RevealPresetId } from '../core/types';
+import type { PacingRule, PacingStyle, Prize, PrizePreset, PrizeSlot } from '../core/types';
+import { estimateRound, resolvePacing, setRankStyle, styleOf, validatePacing } from '../core/reveal/pacing';
+import { ruleForRank } from '../core/reveal/timing';
 import { applyTiers, buildEqualSlots, buildRevealSequence, cleanPrize, MAX_BATCH, resizeSlots, validatePlan, validatePrize } from '../core/round/prizePlan';
 import { goldSalungLabel, sumPrizes } from '../core/format/prizeLabel';
 import { deletePreset, listPresets, savePreset, type NewRoundInput } from '../db/repo';
@@ -8,7 +10,9 @@ import { useAppData } from '../state/AppData';
 import { Modal } from '../components/Modal';
 import { Button, Field, Segmented } from '../components/Button';
 import { PrizeEditor } from '../components/PrizeEditor';
+import { EstimateText, PacingEditor, PacingProblems, PacingStyleFields, usePacingLabel } from '../components/PacingEditor';
 import { useToast } from '../components/Toast';
+import ps from '../components/pacing.module.css';
 
 const DEFAULT_PRIZE: Prize = { type: 'cash', cashAmount: 1000 };
 
@@ -25,7 +29,8 @@ export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onRe
   const [slots, setSlots] = useState<PrizeSlot[]>(() => buildEqualSlots(10, DEFAULT_PRIZE));
   const [order, setOrder] = useState<'desc' | 'asc'>('desc');
   const [title, setTitle] = useState('');
-  const [presetOverride, setPresetOverride] = useState<RevealPresetId | null>(null);
+  const [singlePacing, setSinglePacing] = useState<PacingStyle>(evSettings.defaultSinglePacing);
+  const [batchPacing, setBatchPacing] = useState<PacingRule[]>(evSettings.defaultBatchPacing);
   const [tier, setTier] = useState<{ from: number; to: number; prize: Prize }>({ from: 1, to: 1, prize: { type: 'gold', goldQty: 1, goldUnit: 'baht' } });
   const [presets, setPresets] = useState<PrizePreset[]>([]);
   const [presetName, setPresetName] = useState('');
@@ -51,7 +56,9 @@ export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onRe
     setSlots((xs) => resizeSlots(xs, c, DEFAULT_PRIZE));
   };
 
-  const revealPreset: RevealPresetId = presetOverride ?? (mode === 'single' ? evSettings.singlePreset : evSettings.batchPreset);
+  const count = finalSlots.length;
+  const pacing: PacingRule[] = mode === 'single' ? [{ fromRank: 1, toRank: 1, ...singlePacing }] : resolvePacing(batchPacing, count);
+  const pacingOk = validatePacing(pacing, count).ok;
 
   const ready = () =>
     onReady({
@@ -60,7 +67,7 @@ export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onRe
       slots: finalSlots,
       revealSequence: mode === 'single' ? [1] : buildRevealSequence(finalSlots.length, order),
       equalPrize: mode === 'single' ? true : equal,
-      revealPreset,
+      pacing,
     });
 
   return (
@@ -74,8 +81,9 @@ export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onRe
             {notEnough ? t('prepare.notEnough', { count: finalSlots.length, eligible: eligible.length }) : t('prepare.eligibleInfo', { eligible: num(eligible.length), count: finalSlots.length })}
             {badRanks.length ? <span className="danger"> • {t('prepare.fixErrors', { ranks: badRanks.slice(0, 8).join(', ') })}</span> : null}
           </span>
+          {mode === 'batch' && !pacingOk ? <PacingProblems rules={batchPacing} count={count} /> : null}
           <Button onClick={onCancel}>{t('common.cancel')}</Button>
-          <Button variant="primary" size="large" disabled={!validation.ok} onClick={ready}>
+          <Button variant="primary" size="large" disabled={!validation.ok || !pacingOk} onClick={ready}>
             {t('prepare.ready')}
           </Button>
         </>
@@ -84,26 +92,22 @@ export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onRe
       <div className="stack">
         <Segmented
           value={mode}
-          onChange={(m) => {
-            setMode(m);
-            setPresetOverride(null);
-          }}
+          onChange={setMode}
           options={[
             { value: 'single', label: t('prepare.single') },
             { value: 'batch', label: t('prepare.batch') },
           ]}
         />
-        <Field label={t('prepare.revealPreset')}>
-          <select value={revealPreset} onChange={(e) => setPresetOverride(e.target.value as RevealPresetId)} style={{ maxWidth: 320 }}>
-            {(['quick', 'standard', 'epic', 'custom'] as const).map((p) => (
-              <option key={p} value={p}>
-                {t(`settings.preset.${p}`)}
-              </option>
-            ))}
-          </select>
-        </Field>
         {mode === 'single' ? (
-          <PrizeEditor value={single} onChange={setSingle} />
+          <>
+            <PrizeEditor value={single} onChange={setSingle} />
+            <div className="row" style={{ alignItems: 'flex-end' }}>
+              <PacingStyleFields value={singlePacing} onChange={setSinglePacing} />
+            </div>
+            <div className="muted">
+              <EstimateText estimate={estimateRound(pacing, 1, 'single', evSettings)} />
+            </div>
+          </>
         ) : (
           <div className="stack">
             <div className="row">
@@ -184,17 +188,25 @@ export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onRe
                       <tr>
                         <th style={{ width: 70 }}>{t('field.rank')}</th>
                         <th>{t('field.prize')}</th>
+                        <th>{t('pacing.column')}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {resizeSlots(slots, n, DEFAULT_PRIZE).map((sl) => (
-                        <SlotRow key={sl.rank} slot={sl} invalid={badRanks.includes(sl.rank)} onChange={(p) => setSlots(resizeSlots(slots, n, DEFAULT_PRIZE).map((x) => (x.rank === sl.rank ? { rank: x.rank, prize: p } : x)))} />
+                        <SlotRow key={sl.rank} slot={sl} style={ruleForRank(pacing, sl.rank)} onStyle={(v) => setBatchPacing(setRankStyle(batchPacing, sl.rank, v))} invalid={badRanks.includes(sl.rank)} onChange={(p) => setSlots(resizeSlots(slots, n, DEFAULT_PRIZE).map((x) => (x.rank === sl.rank ? { rank: x.rank, prize: p } : x)))} />
                       ))}
                     </tbody>
                   </table>
                 </div>
               </>
             )}
+            <div className="panel stack" style={{ padding: 14 }} data-pacing>
+              <b>{t('pacing.title')}</b>
+              <PacingEditor rules={batchPacing} onChange={setBatchPacing} count={count} />
+              <div>
+                <EstimateText estimate={estimateRound(pacing, count, 'batch', evSettings)} />
+              </div>
+            </div>
             <div className="row">
               <b>{t('prepare.totals')}:</b>
               <span>
@@ -247,9 +259,12 @@ export function PrepareModal({ onCancel, onReady }: { onCancel: () => void; onRe
   );
 }
 
-function SlotRow({ slot, invalid, onChange }: { slot: PrizeSlot; invalid: boolean; onChange: (p: Prize) => void }) {
+function SlotRow({ slot, invalid, onChange, style, onStyle }: { slot: PrizeSlot; invalid: boolean; onChange: (p: Prize) => void; style: PacingStyle | undefined; onStyle: (v: PacingStyle) => void }) {
   const { t, prize } = useT();
   const [edit, setEdit] = useState(false);
+  const [editStyle, setEditStyle] = useState(false);
+  const pacingLabel = usePacingLabel();
+  const shown: PacingStyle = style ? styleOf(style) : { preset: 'quick', speedMultiplier: 1, advance: 'inherit' };
   return (
     <tr>
       <td>{slot.rank}</td>
@@ -267,6 +282,20 @@ function SlotRow({ slot, invalid, onChange }: { slot: PrizeSlot; invalid: boolea
           <span className={invalid ? 'danger' : ''} style={{ cursor: 'pointer' }} onClick={() => setEdit(true)}>
             {prize(slot.prize) || '—'} ✎
           </span>
+        )}
+      </td>
+      <td>
+        {editStyle ? (
+          <div className="row" style={{ alignItems: 'flex-end' }}>
+            <PacingStyleFields value={shown} onChange={onStyle} />
+            <Button size="small" onClick={() => setEditStyle(false)}>
+              {t('common.ok')}
+            </Button>
+          </div>
+        ) : (
+          <button type="button" className={ps.badge} title={t('pacing.editRank')} onClick={() => setEditStyle(true)}>
+            {style ? pacingLabel(style) : '—'} ✎
+          </button>
         )}
       </td>
     </tr>

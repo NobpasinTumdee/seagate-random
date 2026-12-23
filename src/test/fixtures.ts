@@ -1,5 +1,6 @@
 import type { DrawRecord, Employee, Prize, Round } from '../core/types';
 import { defaultSettings, RNG_METHOD } from '../core/types';
+import { ensurePacing } from '../core/reveal/pacing';
 
 export function emp(i: number, over: Partial<Employee> = {}): Employee {
   return {
@@ -50,6 +51,7 @@ export function round(over: Partial<Round> = {}): Round {
     revealSequence: Array.from({ length: n }, (_, i) => n - i),
     equalPrize: true,
     settingsSnapshot: defaultSettings(),
+    pacing: ensurePacing(defaultSettings().defaultBatchPacing, n),
     status: 'in_progress',
     createdAt: '2027-01-10T12:00:00.000Z',
     ...over,

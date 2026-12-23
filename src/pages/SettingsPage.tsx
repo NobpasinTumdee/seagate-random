@@ -3,18 +3,18 @@ import { Link } from 'react-router-dom';
 import { useT } from '../i18n';
 import { useAppData } from '../state/AppData';
 import { useToast } from '../components/Toast';
-import { Button, Field } from '../components/Button';
+import { Button, Field, Segmented } from '../components/Button';
 import { FileDrop } from '../components/FileDrop';
 import { ConfirmModal } from '../components/Dialogs';
-import type { ChargeStyle, ClimaxId, EventSettings, RevealPresetId } from '../core/types';
+import type { ChargeStyle, ClimaxId, EventSettings } from '../core/types';
 import { restoreAll, updateEventSettings } from '../db/repo';
 import { parseBackupText, type BackupFile } from '../core/export/backup';
 import { downloadBackup } from '../lib/exporters';
 import { audio } from '../audio/AudioEngine';
+import { pacingTemplate } from '../core/reveal/pacing';
+import { AnimationSettings } from './AnimationSettings';
 import { RepeatPolicyControl } from './RepeatPolicyControl';
 import s from './pages.module.css';
-
-const PRESETS: RevealPresetId[] = ['quick', 'standard', 'epic', 'custom'];
 
 export function useAudioState() {
   return useSyncExternalStore(
@@ -29,6 +29,7 @@ export function SettingsPage() {
   const { db, ctx, refresh, persisted, lock } = useAppData();
   const viewer = lock === 'viewer';
   const [st, setSt] = useState<EventSettings>(ctx.realEvent.settings);
+  const [tab, setTab] = useState<'general' | 'animation'>('general');
   const [restore, setRestore] = useState<BackupFile | null>(null);
   useAudioState();
 
@@ -50,20 +51,22 @@ export function SettingsPage() {
     patchCustom({ stages: arr });
   };
 
-  const presetSelect = (value: RevealPresetId, onChange: (v: RevealPresetId) => void) => (
-    <select value={value} onChange={(e) => onChange(e.target.value as RevealPresetId)} disabled={viewer}>
-      {PRESETS.map((p) => (
-        <option key={p} value={p}>
-          {t(`settings.preset.${p}`)}
-        </option>
-      ))}
-    </select>
-  );
+  const singleCustom = st.defaultSinglePacing.preset === 'custom';
+  const batchCustom = st.defaultBatchPacing.some((r) => r.preset === 'custom');
 
   return (
     <>
       <h1 className={s.h1}>{t('settings.title')}</h1>
-      <div className={s.grid2}>
+      <Segmented
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: 'general', label: t('settings.tab.general') },
+          { value: 'animation', label: t('settings.tab.animation') },
+        ]}
+      />
+      {tab === 'animation' ? <AnimationSettings st={st} patch={patch} viewer={viewer} /> : null}
+      <div className={s.grid2} style={tab === 'general' ? undefined : { display: 'none' }}>
         <section className="panel stack">
           <h2 className={s.h2}>{t('settings.event')}</h2>
           <Field label={t('settings.eventTitle')}>
@@ -87,19 +90,6 @@ export function SettingsPage() {
         <section className="panel stack">
           <h2 className={s.h2}>{t('settings.reveal')}</h2>
           <div className="row">
-            <Field label={t('settings.singlePreset')}>{presetSelect(st.singlePreset, (v) => patch({ singlePreset: v }))}</Field>
-            <Field label={t('settings.batchPreset')}>{presetSelect(st.batchPreset, (v) => patch({ batchPreset: v }))}</Field>
-            <Field label={t('settings.dramaticTopRanks')}>
-              <input type="number" min={0} max={500} style={{ width: 90 }} value={st.dramaticTopRanks} disabled={viewer} onChange={(e) => patch({ dramaticTopRanks: Math.max(0, Math.floor(Number(e.target.value) || 0)) })} />
-            </Field>
-          </div>
-          <div className="row">
-            <Field label={t('settings.advanceMode')}>
-              <select value={st.advanceMode} disabled={viewer} onChange={(e) => patch({ advanceMode: e.target.value as EventSettings['advanceMode'] })}>
-                <option value="auto">{t('settings.advance.auto')}</option>
-                <option value="manual">{t('settings.advance.manual')}</option>
-              </select>
-            </Field>
             <Field label={t('settings.batchFlow')}>
               <select value={st.batchFlow} disabled={viewer} onChange={(e) => patch({ batchFlow: e.target.value as EventSettings['batchFlow'] })}>
                 <option value="step">{t('settings.flow.step')}</option>
@@ -131,16 +121,15 @@ export function SettingsPage() {
           <div className="row" style={{ gap: 14 }}>
             <span>{t('settings.custom.useFor')}:</span>
             <label className="row" style={{ gap: 6 }}>
-              <input type="checkbox" checked={st.singlePreset === 'custom'} disabled={viewer} onChange={(e) => patch({ singlePreset: e.target.checked ? 'custom' : 'epic' })} />
+              <input type="checkbox" checked={singleCustom} disabled={viewer} onChange={(e) => patch({ defaultSinglePacing: { ...st.defaultSinglePacing, preset: e.target.checked ? 'custom' : 'epic' } })} />
               {t('prepare.single')}
             </label>
             <label className="row" style={{ gap: 6 }}>
-              <input type="checkbox" checked={st.batchPreset === 'custom'} disabled={viewer} onChange={(e) => patch({ batchPreset: e.target.checked ? 'custom' : 'quick' })} />
+              <input type="checkbox" checked={batchCustom} disabled={viewer} onChange={(e) => patch({ defaultBatchPacing: e.target.checked ? [{ fromRank: 1, toRank: null, preset: 'custom', speedMultiplier: 1, advance: 'inherit' }] : pacingTemplate('graduated') })} />
               {t('prepare.batch')}
             </label>
           </div>
-          {st.singlePreset !== 'custom' && st.batchPreset !== 'custom' ? <div className="warn">{t('settings.custom.notUsed')}</div> : null}
-          {st.batchPreset === 'custom' && st.dramaticTopRanks > 0 ? <div className="muted">{t('settings.custom.topRanksNote')}</div> : null}
+          {!singleCustom && !batchCustom ? <div className="warn">{t('settings.custom.notUsed')}</div> : null}
           <div className="muted">{t('settings.custom.stages')}</div>
           {cr.autoShuffle ? <div className="warn">{t('settings.custom.shuffleHint')}</div> : null}
           <div className="stack" style={{ gap: 4 }}>

@@ -1,5 +1,8 @@
 // Shared data model — pure TypeScript, no React imports.
 
+import { defaultSingleStyle, ensurePacing, legacyBatchPacing, normalizeRules, normalizeStyle, pacingTemplate } from './reveal/pacing';
+import { defaultStageTimings, normalizeStageTimings } from './reveal/timing';
+
 export interface Employee {
   Team: string;
   /** Always a string to preserve leading zeros. */
@@ -48,15 +51,51 @@ export interface CustomRevealConfig {
   speed: number;
 }
 
+export type StageKind = 'prize' | 'charge' | 'team' | 'level' | 'job' | 'gid' | 'climax_reel' | 'climax_grid' | 'climax_finalists' | 'climax_decode' | 'final';
+export type AdvanceMode = 'auto' | 'space';
+
+export interface StageTiming {
+  /** 0.25–3 (1 = normal, 2 = twice as fast, 0.5 = half speed). */
+  speed: number;
+  /** When the stage ends: continue by itself, or wait for Space. */
+  advance: AdvanceMode;
+  /** When auto: how long to hold before the next stage (0–5000). */
+  holdAfterMs: number;
+}
+export type StageTimingMap = Record<StageKind, StageTiming>;
+
+export interface PacingStyle {
+  preset: RevealPresetId;
+  /** 0.25–3, multiplied on top of every stage's own speed. */
+  speedMultiplier: number;
+  /** inherit = use the per-stage setting. */
+  advance: 'inherit' | AdvanceMode;
+}
+
+export interface PacingRule extends PacingStyle {
+  fromRank: number;
+  /** null = through the last rank (templates only). */
+  toRank: number | null;
+}
+
 export interface EventSettings {
   eventTitle: string;
   repeatPolicy: RepeatPolicy;
   forfeitedCanWinAgain: boolean;
+  stageTimings: StageTimingMap;
+  /** Starting rules for new batch rounds. */
+  defaultBatchPacing: PacingRule[];
+  /** Starting style for new single rounds. */
+  defaultSinglePacing: PacingStyle;
+  /** Before round 2. Kept only to convert old data; replaced by defaultSinglePacing. */
   singlePreset: RevealPresetId;
+  /** Before round 2. Kept only to convert old data; replaced by defaultBatchPacing. */
   batchPreset: RevealPresetId;
+  /** Before round 2. Kept only to convert old data; replaced by defaultBatchPacing. */
   dramaticTopRanks: number;
   customReveal: CustomRevealConfig;
   chargeStyle: ChargeStyle;
+  /** Before round 2. Kept only to convert old data; replaced by stageTimings. */
   advanceMode: 'auto' | 'manual';
   batchFlow: 'step' | 'continuous';
   continuousDelaySec: number;
@@ -86,6 +125,8 @@ export interface Round {
   revealSequence: number[];
   equalPrize: boolean;
   settingsSnapshot: EventSettings;
+  /** Pacing by rank, fixed when the round is created. Covers every rank exactly once. */
+  pacing: PacingRule[];
   status: RoundStatus;
   createdAt: string;
   completedAt?: string;
@@ -175,6 +216,9 @@ export function defaultSettings(): EventSettings {
     eventTitle: DEFAULT_EVENT_TITLE,
     repeatPolicy: 'ask',
     forfeitedCanWinAgain: false,
+    stageTimings: defaultStageTimings(),
+    defaultBatchPacing: pacingTemplate('graduated'),
+    defaultSinglePacing: defaultSingleStyle(),
     singlePreset: 'epic',
     batchPreset: 'quick',
     dramaticTopRanks: 3,
@@ -188,12 +232,33 @@ export function defaultSettings(): EventSettings {
   };
 }
 
-/** Merge stored settings with defaults so older records gain new fields safely. */
+/**
+ * Turn stored settings of any age into complete current settings: missing or invalid new fields get
+ * defaults, and settings saved before round 2 are converted so they play as they did.
+ */
 export function normalizeSettings(s: Partial<EventSettings> | undefined): EventSettings {
   const d = defaultSettings();
   const merged = { ...d, ...(s ?? {}) };
   merged.customReveal = { ...d.customReveal, ...(s?.customReveal ?? {}) };
+  const isOld = s?.singlePreset !== undefined || s?.batchPreset !== undefined || s?.dramaticTopRanks !== undefined;
+  merged.stageTimings = normalizeStageTimings(s?.stageTimings, s?.advanceMode === 'manual' ? 'space' : 'auto');
+  merged.defaultBatchPacing = normalizeRules(s?.defaultBatchPacing) ?? (isOld ? legacyBatchPacing(merged) : d.defaultBatchPacing);
+  merged.defaultSinglePacing = normalizeStyle(s?.defaultSinglePacing, normalizeStyle({ preset: s?.singlePreset }, d.defaultSinglePacing));
   return merged;
+}
+
+/** Rounds stored before round 2 have no pacing: build it from the settings they were created with. */
+export function normalizeRound(r: Omit<Round, 'pacing'> & { pacing?: PacingRule[] }): Round {
+  const settingsSnapshot = normalizeSettings(r.settingsSnapshot);
+  // Snapshots older than the hard-disk charge scene played the countdown.
+  if (r.settingsSnapshot && r.settingsSnapshot.chargeStyle === undefined) settingsSnapshot.chargeStyle = 'countdown';
+  const rules = normalizeRules(r.pacing) ?? roundPacing(r.mode, settingsSnapshot);
+  return { ...r, settingsSnapshot, pacing: ensurePacing(rules, r.slots.length) };
+}
+
+/** Default rules for a new round. */
+export function roundPacing(mode: RoundMode, settings: Pick<EventSettings, 'defaultBatchPacing' | 'defaultSinglePacing'>): PacingRule[] {
+  return mode === 'single' ? [{ fromRank: 1, toRank: 1, ...settings.defaultSinglePacing }] : settings.defaultBatchPacing;
 }
 
 /** Stable GID ordering used everywhere a pool is sorted. */

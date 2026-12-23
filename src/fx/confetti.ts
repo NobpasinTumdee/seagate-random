@@ -29,20 +29,20 @@ function later(ms: number, fn: () => void) {
 const scaleOf = (q: Quality) => (q === 'high' ? 1 : q === 'medium' ? 0.55 : 0.25);
 
 /** Standard winner burst. */
-export function winnerBurst(q: Quality) {
+export function winnerBurst(q: Quality, speed = 1) {
   const k = scaleOf(q);
   fire({ particleCount: Math.round(160 * k), spread: 100, startVelocity: 55, origin: { y: 0.6 }, colors: COLORS, ticks: 260 });
-  later(250, () => {
+  later(250 / speed, () => {
     fire({ particleCount: Math.round(80 * k), angle: 60, spread: 70, origin: { x: 0, y: 0.75 }, colors: COLORS });
     fire({ particleCount: Math.round(80 * k), angle: 120, spread: 70, origin: { x: 1, y: 0.75 }, colors: COLORS });
   });
 }
 
-/** Grand finale: 6–8 s of fireworks and gold rain. */
-export function grandShow(q: Quality, durationMs = 7000) {
+/** Grand finale: 6–8 s of fireworks and gold rain (at speed 1). */
+export function grandShow(q: Quality, durationMs = 7000, speed = 1) {
   const k = scaleOf(q);
-  winnerBurst(q);
-  const end = performance.now() + durationMs;
+  winnerBurst(q, speed);
+  const end = performance.now() + durationMs / speed;
   const step = q === 'low' ? 900 : q === 'medium' ? 500 : 300;
   const tick = () => {
     if (performance.now() > end) return;
@@ -57,9 +57,9 @@ export function grandShow(q: Quality, durationMs = 7000) {
       scalar: 1.1,
     });
     fire({ particleCount: Math.round(18 * k), angle: 270, spread: 160, startVelocity: 8, gravity: 0.6, ticks: 400, origin: { x: Math.random(), y: -0.05 }, colors: GOLD, shapes: ['circle'], scalar: 0.8 });
-    later(step, tick);
+    later(step / speed, tick);
   };
-  later(400, tick);
+  later(400 / speed, tick);
 }
 
 export function stopConfetti() {

@@ -310,6 +310,10 @@
   text-shadow: var(--glow-green);
   animation: blink 1s infinite;
 }
+.manualNext small {
+  font-size: 18px;
+  vertical-align: middle;
+}
 
 /* ===== Evidence board ===== */
 .evidence {

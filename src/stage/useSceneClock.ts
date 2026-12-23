@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { createContext, useContext, useRef, useState } from 'react';
 import { useFrameLoop } from '../fx/useFrameLoop';
 
 export interface Cue {
@@ -6,21 +6,26 @@ export interface Cue {
   fn: () => void;
 }
 
+/** Speed of the stage being played. Scenes are written for speed 1; their clock runs faster or slower. */
+export const SceneSpeedContext = createContext(1);
+
 /** A slow frame may advance a scene by at most this much; a hidden tab pauses it entirely. */
 const MAX_SCENE_DT_SEC = 0.25;
 
 /**
  * Per-scene clock driven by the shared frame loop. Visuals and sound cues share this
  * single clock (sound is never on a separate setTimeout). Stops on unmount.
+ * Returns scene time: real time × stage speed.
  */
 export function useSceneClock(cues: Cue[] = [], onFrame?: (ms: number) => void): number {
   const [ms, setMs] = useState(0);
+  const speed = useContext(SceneSpeedContext);
   const elapsed = useRef(0);
   const fired = useRef(new Set<number>());
 
   useFrameLoop(
     (dt) => {
-      const e = (elapsed.current += dt * 1000);
+      const e = (elapsed.current += dt * 1000 * speed);
       cues.forEach((c, i) => {
         if (fired.current.has(i) || e < c.at) return;
         fired.current.add(i);

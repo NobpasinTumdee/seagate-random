@@ -1,7 +1,8 @@
 // Builds the full reveal timeline from an already-committed winner.
 // Pure: the plan only *presents* the result; it can never change who won.
 
-import type { ChargeStyle, ClimaxId, CustomRevealConfig, Employee, RevealPresetId } from '../types';
+import type { AdvanceMode, ChargeStyle, ClimaxId, CustomRevealConfig, Employee, RevealPresetId, StageKind, StageTiming } from '../types';
+import { climaxStage, effectiveSpeed, getStageDurationMs, type StageVariant } from './timing';
 import { fxInt, fxPick, fxShuffle, type FxRng } from './fxRng';
 
 export interface Evidence {
@@ -19,10 +20,19 @@ export interface RevealConfig {
   grand: boolean;
   /** Charge scene look (default countdown). */
   chargeStyle?: ChargeStyle;
+  /** Speed and advance per stage (default: speed 1, auto, no hold). */
+  timing?: (stage: StageKind) => StageTiming;
 }
 
 interface StepBase {
+  stage: StageKind;
+  /** Length at speed 1; scenes are choreographed in this time. */
+  baseMs: number;
+  speed: number;
+  /** Real length: baseMs / speed. */
   durationMs: number;
+  advance: AdvanceMode;
+  holdAfterMs: number;
   /** Evidence after this step. */
   evidence: Evidence;
   /** Number of candidates consistent with `evidence`. */
@@ -130,27 +140,6 @@ function splitChunks<T>(arr: readonly T[], k: number): T[][] {
 
 type MiddleItem = { kind: 'charge'; short: boolean } | { kind: 'team' } | { kind: 'level' } | { kind: 'job' } | { kind: 'gid'; positions: number[] };
 
-const DUR = {
-  prize: 5000,
-  prizeQuick: 3000,
-  charge: 4500,
-  chargeShort: 2000,
-  chargeHdd: 5200,
-  chargeHddShort: 2400,
-  teamSingle: 3200,
-  team: 7200,
-  level: 3800,
-  job: 4200,
-  gidDigit: 1100,
-  gidLast: 2600,
-  reel: 6000,
-  reelQuick: 4500,
-  reelFake: 2800,
-  decode: 4500,
-  final: 3500,
-  finalGrand: 8000,
-};
-
 function gidOrder(len: number, mode: 'ltr' | 'rtl' | 'random', rng: FxRng): number[] {
   const ltr = Array.from({ length: len }, (_, i) => i);
   if (mode === 'rtl') return ltr.reverse();
@@ -186,8 +175,11 @@ export function buildRevealPlan(winnerIn: Employee, poolIn: readonly Employee[],
   // Rule 4: at least one GID digit is always kept for the final.
   const maxGidReveal = Math.max(0, L - 1);
 
-  const speed = config.preset === 'custom' ? Math.min(2, Math.max(0.5, config.custom.speed || 1)) : 1;
-  const d = (ms: number) => Math.round(ms / speed);
+  const timed = (stage: StageKind, variant: StageVariant = {}) => {
+    const t = config.timing?.(stage) ?? { speed: 1, advance: 'auto' as const, holdAfterMs: 0 };
+    const speed = effectiveSpeed(t.speed, config.preset, config.custom);
+    return { stage, speed, baseMs: getStageDurationMs(stage, config.preset, 1, variant), durationMs: getStageDurationMs(stage, config.preset, speed, variant), advance: t.advance, holdAfterMs: t.holdAfterMs };
+  };
 
   // ---- Decide the middle sequence per preset ----
   let middle: MiddleItem[];
@@ -244,7 +236,7 @@ export function buildRevealPlan(winnerIn: Employee, poolIn: readonly Employee[],
   const gidThreshold = Math.min(3, poolSize);
   let gidStopped = false;
 
-  steps.push({ kind: 'prize', durationMs: d(config.preset === 'quick' ? DUR.prizeQuick : DUR.prize), evidence: cloneEv(ev), candidates: cands.length });
+  steps.push({ kind: 'prize', ...timed('prize'), evidence: cloneEv(ev), candidates: cands.length });
 
   for (const item of middle) {
     switch (item.kind) {
@@ -252,9 +244,7 @@ export function buildRevealPlan(winnerIn: Employee, poolIn: readonly Employee[],
         {
           const cs = config.chargeStyle ?? 'countdown';
           const style = cs === 'random' ? (fxRng() < 0.5 ? 'countdown' : 'hdd') : cs;
-          // The HDD extraction needs a little more time than the 3-2-1 even in short form.
-          const ms = style === 'hdd' ? (item.short ? DUR.chargeHddShort : DUR.chargeHdd) : item.short ? DUR.chargeShort : DUR.charge;
-          steps.push({ kind: 'charge', short: item.short, style, durationMs: d(ms), evidence: cloneEv(ev), candidates: cands.length });
+          steps.push({ kind: 'charge', short: item.short, style, ...timed('charge', { countdown: style === 'countdown' }), evidence: cloneEv(ev), candidates: cands.length });
         }
         break;
       case 'team': {
@@ -270,7 +260,7 @@ export function buildRevealPlan(winnerIn: Employee, poolIn: readonly Employee[],
           stopFraction: 0.2 + fxRng() * 0.6,
           spins: 4 + fxInt(fxRng, 3),
           reelTeams: segments.map((s) => s.team),
-          durationMs: d(segments.length <= 1 ? DUR.teamSingle : DUR.team),
+          ...timed('team', { singleTeam: segments.length <= 1 }),
           evidence: cloneEv(ev),
           candidates: cands.length,
         });
@@ -280,13 +270,13 @@ export function buildRevealPlan(winnerIn: Employee, poolIn: readonly Employee[],
         const levels = [...new Set(cands.map((c) => c.Level))];
         ev.level = true;
         cands = filterCandidates(cands, winner, ev);
-        steps.push({ kind: 'level', options: levels, durationMs: d(DUR.level), evidence: cloneEv(ev), candidates: cands.length });
+        steps.push({ kind: 'level', options: levels, ...timed('level'), evidence: cloneEv(ev), candidates: cands.length });
         break;
       }
       case 'job':
         ev.job = true;
         cands = filterCandidates(cands, winner, ev);
-        steps.push({ kind: 'job', durationMs: d(DUR.job), evidence: cloneEv(ev), candidates: cands.length });
+        steps.push({ kind: 'job', ...timed('job'), evidence: cloneEv(ev), candidates: cands.length });
         break;
       case 'gid': {
         const applied: number[] = [];
@@ -308,7 +298,7 @@ export function buildRevealPlan(winnerIn: Employee, poolIn: readonly Employee[],
           steps.push({
             kind: 'gid',
             positions: applied,
-            durationMs: d((applied.length - 1) * DUR.gidDigit + DUR.gidLast + 400),
+            ...timed('gid', { gidDigits: applied.length }),
             evidence: cloneEv(ev),
             candidates: cands.length,
           });
@@ -322,14 +312,14 @@ export function buildRevealPlan(winnerIn: Employee, poolIn: readonly Employee[],
   const climaxType = resolveClimax(desiredClimax, cands.length);
   const others = cands.filter((c) => c.GID !== winner.GID);
   let climax: ClimaxPlan;
-  let climaxMs: number;
+  let climaxVariant: StageVariant = {};
   let decoys: string[] = [];
   if (climaxType === 'reel') {
     const fake = fakeOut && others.length > 0 ? fxPick(fxRng, others) : null;
     const names = sampleIncluding(fxRng, cands, fake ? [winner, fake] : [winner], REEL_MAX);
     climax = { type: 'reel', names, fakeOut: fake };
     decoys = names.filter((n) => n.GID !== winner.GID).map((n) => n.GID);
-    climaxMs = (config.preset === 'quick' ? DUR.reelQuick : DUR.reel) + (fake ? DUR.reelFake : 0);
+    climaxVariant = { fakeOut: fake !== null };
   } else if (climaxType === 'grid') {
     const tiles = sampleIncluding(fxRng, cands, [winner], GRID_MAX);
     const losers = fxShuffle(
@@ -347,17 +337,15 @@ export function buildRevealPlan(winnerIn: Employee, poolIn: readonly Employee[],
     }
     climax = { type: 'grid', tiles, extra: cands.length - tiles.length, waves };
     decoys = losers;
-    climaxMs = 2200 + waveCount * 1400 + 1400;
+    climaxVariant = { gridWaves: waveCount };
   } else if (climaxType === 'finalists') {
     const two = fxShuffle(fxRng, others).slice(0, 2);
     climax = { type: 'finalists', cards: fxShuffle(fxRng, [winner, ...two]), decoyOrder: two.map((t) => t.GID) };
     decoys = two.map((t) => t.GID);
-    climaxMs = 2000 + 2 * 2300 + 1400;
   } else {
     climax = { type: 'decode' };
-    climaxMs = DUR.decode;
   }
-  steps.push({ kind: 'climax', climax, decoys, durationMs: d(climaxMs), evidence: cloneEv(ev), candidates: cands.length });
+  steps.push({ kind: 'climax', climax, decoys, ...timed(climaxStage(climaxType), climaxVariant), evidence: cloneEv(ev), candidates: cands.length });
 
   // ---- Final ----
   const revealPositions = ev.gid.map((r, i) => (r ? -1 : i)).filter((i) => i >= 0);
@@ -366,7 +354,7 @@ export function buildRevealPlan(winnerIn: Employee, poolIn: readonly Employee[],
     kind: 'final',
     grand: config.grand,
     revealPositions,
-    durationMs: d(config.grand ? DUR.finalGrand : DUR.final),
+    ...timed('final', { grand: config.grand }),
     evidence: finalEv,
     candidates: filterCandidates(pool, winner, finalEv).length,
   });

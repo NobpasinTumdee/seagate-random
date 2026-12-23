@@ -1,0 +1,58 @@
+.rule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.unused {
+  opacity: 0.5;
+}
+.rank {
+  width: 84px;
+}
+.badge {
+  cursor: pointer;
+  background: rgba(57, 255, 136, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: inherit;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+.badge:hover {
+  border-color: var(--green-neon);
+}
+.preview {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  background: var(--bg);
+}
+.previewBar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.previewBadge {
+  background: var(--gold);
+  color: #221a00;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 4px 14px;
+  border-radius: 6px;
+}
+.stageTable {
+  width: 100%;
+}
+.stageTable td,
+.stageTable th {
+  padding: 6px 8px;
+  text-align: left;
+}

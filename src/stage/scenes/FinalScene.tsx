@@ -1,10 +1,10 @@
-import { useEffect, useMemo } from 'react';
+import { useContext, useEffect, useMemo } from 'react';
 import type { Employee, Prize } from '../../core/types';
 import { audio } from '../../audio/AudioEngine';
 import { grandShow, stopConfetti, winnerBurst } from '../../fx/confetti';
 import { useT } from '../../i18n';
 import { FitText } from '../../components/FitText';
-import { useSceneClock, type Cue } from '../useSceneClock';
+import { SceneSpeedContext, useSceneClock, type Cue } from '../useSceneClock';
 import { PrizeIcon } from './OpeningScenes';
 import s from '../stage.module.css';
 
@@ -13,12 +13,13 @@ export function FinalScene({ winner, prize, grand, revealPositions, quality, ran
   const { t, prize: label } = useT();
   const cues = useMemo<Cue[]>(() => [{ at: 0, fn: () => audio.play('impact') }, { at: 180, fn: () => audio.play('fanfare') }], []);
   useSceneClock(cues);
+  const speed = useContext(SceneSpeedContext);
 
   useEffect(() => {
-    if (grand) grandShow(quality, quality === 'low' ? 4000 : 7000);
-    else winnerBurst(quality);
+    if (grand) grandShow(quality, quality === 'low' ? 4000 : 7000, speed);
+    else winnerBurst(quality, speed);
     return () => stopConfetti();
-  }, [grand, quality]);
+  }, [grand, quality, speed]);
 
   const nameChars = Array.from(winner.Employee);
   const newDigits = new Set(revealPositions);
